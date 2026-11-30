@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import type { ReactNode } from "react";
+import { CalmModeProvider } from "@/components/providers/CalmModeProvider";
+import { QueryProvider } from "@/components/providers/QueryProvider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -28,8 +30,12 @@ export default function RootLayout({
 	return (
 		<html lang="en" className={`${manrope.variable} h-full antialiased`}>
 			<body className="flex min-h-full flex-col bg-canvas font-sans text-ink">
-				{children}
-				<Toaster position="bottom-right" richColors closeButton />
+				<QueryProvider>
+					<CalmModeProvider>
+						{children}
+						<Toaster position="bottom-right" richColors closeButton />
+					</CalmModeProvider>
+				</QueryProvider>
 			</body>
 		</html>
 	);
