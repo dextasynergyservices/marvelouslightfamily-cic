@@ -171,3 +171,75 @@
 .framed-canvas {
 	padding: 16px;
 }
+
+.cloud-wave-aura {
+	background: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0) 0%,
+		rgba(216, 240, 248, 0.35) 35%,
+		rgba(165, 218, 255, 0.72) 78%,
+		rgba(198, 232, 255, 0.58) 100%
+	);
+}
+
+@keyframes cloud-wave-drift-a {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	50% {
+		transform: translate3d(4%, -14px, 0) scale(1.06);
+	}
+}
+
+@keyframes cloud-wave-drift-b {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	50% {
+		transform: translate3d(-5%, -18px, 0) scale(1.08);
+	}
+}
+
+@keyframes cloud-wave-drift-c {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) scale(1.02);
+	}
+	50% {
+		transform: translate3d(3%, 10px, 0) scale(0.97);
+	}
+}
+
+.animate-cloud-a {
+	animation: cloud-wave-drift-a 16s ease-in-out infinite;
+	will-change: transform;
+}
+
+.animate-cloud-b {
+	animation: cloud-wave-drift-b 21s ease-in-out infinite;
+	will-change: transform;
+}
+
+.animate-cloud-c {
+	animation: cloud-wave-drift-c 18s ease-in-out infinite;
+	will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-cloud-a,
+	.animate-cloud-b,
+	.animate-cloud-c {
+		animation: none;
+	}
+}
+
+:root[data-calm-mode="true"] *,
+:root[data-calm-mode="true"] *::before,
+:root[data-calm-mode="true"] *::after {
+	animation-duration: 0.01ms;
+	animation-iteration-count: 1;
+	transition-duration: 0.01ms;
+	scroll-behavior: auto;
+}
