@@ -1,6 +1,6 @@
 "use client";
 
-import { MoonStar, Sparkles } from "lucide-react";
+import { MoonStar, Sun } from "lucide-react";
 import { useCalmMode } from "@/components/providers/CalmModeProvider";
 import { cn } from "@/lib/utils";
 
@@ -35,7 +35,7 @@ export function CalmModeToggle({ variant = "light", className }: CalmModeToggleP
 			{effectiveCalmMode ? (
 				<MoonStar className="size-3.5 shrink-0 text-brand-teal" aria-hidden="true" />
 			) : (
-				<Sparkles className="size-3.5 shrink-0 text-brand-teal" aria-hidden="true" />
+				<Sun className="size-3.5 shrink-0 text-brand-teal" aria-hidden="true" />
 			)}
 			<span>{calmMode || effectiveCalmMode ? "Calm Mode: On" : "Calm Mode"}</span>
 		</button>

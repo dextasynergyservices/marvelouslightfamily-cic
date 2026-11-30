@@ -38,6 +38,9 @@ export async function runSeed(): Promise<void> {
 			set: {
 				siteName: SEED_SITE_SETTINGS.siteName,
 				tagline: SEED_SITE_SETTINGS.tagline,
+				logoUrl: SEED_SITE_SETTINGS.logoUrl,
+				logoAlt: SEED_SITE_SETTINGS.logoAlt,
+				faviconUrl: SEED_SITE_SETTINGS.faviconUrl,
 				contactPhone: SEED_SITE_SETTINGS.contactPhone,
 				contactEmail: SEED_SITE_SETTINGS.contactEmail,
 				venueName: SEED_SITE_SETTINGS.venueName,

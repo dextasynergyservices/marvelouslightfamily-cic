@@ -42,7 +42,7 @@ export function RegistrantBroadcastEmail({
 			badgeLabel={contextLabel}
 			heading={subject}
 			subtitle="Update from Marvellous Light Family CIC"
-			accentColor="#008088"
+			accentColor="#13a5b8"
 			appUrl={appUrl}
 		>
 			{recipientName ? <Text style={emailStyles.paragraph}>Dear {recipientName},</Text> : null}
@@ -100,7 +100,7 @@ const styles = {
 		margin: "0 0 18px",
 	} satisfies React.CSSProperties,
 	attachmentLink: {
-		color: "#008088",
+		color: "#13a5b8",
 		fontWeight: 600,
 		textDecoration: "underline",
 	} satisfies React.CSSProperties,

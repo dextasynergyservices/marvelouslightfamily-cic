@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import type { FooterColumn } from "@/db/schema/cms";
+import { BrandWordmark } from "./BrandWordmark";
 import { CopyrightYear } from "./CopyrightYear";
 import { FooterCtaBanner } from "./FooterCtaBanner";
 
@@ -26,6 +27,8 @@ export interface CloudWaveFooterProps {
  */
 export function CloudWaveFooter({
 	siteName,
+	logoUrl,
+	logoAlt,
 	venueName,
 	venueAddress,
 	contactPhone,
@@ -42,15 +45,15 @@ export function CloudWaveFooter({
 
 	return (
 		<footer className="relative w-full overflow-hidden bg-white pt-6">
-			{/* Organic Animated Gaussian-Blurred Sky-Blue Cloud Mist Backdrop */}
+			{/* Organic Animated Gaussian-Blurred Brand Mist Backdrop */}
 			<div
 				aria-hidden="true"
 				className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] overflow-hidden"
 			>
 				<div className="cloud-wave-aura absolute inset-0" />
-				<div className="animate-cloud-a absolute -bottom-24 -left-[8%] h-72 w-[56%] rounded-[100%] bg-[#5ab9ff]/55 blur-[72px]" />
-				<div className="animate-cloud-b absolute right-[18%] -bottom-16 h-64 w-[42%] rounded-[100%] bg-[#8fd4ff]/60 blur-[68px]" />
-				<div className="animate-cloud-c absolute -right-[10%] -bottom-24 h-80 w-[55%] rounded-[100%] bg-[#3ea8ff]/50 blur-[76px]" />
+				<div className="animate-cloud-a absolute -bottom-24 -left-[8%] h-72 w-[56%] rounded-[100%] bg-[#13a5b8]/30 blur-[72px]" />
+				<div className="animate-cloud-b absolute right-[18%] -bottom-16 h-64 w-[42%] rounded-[100%] bg-[#77498a]/25 blur-[68px]" />
+				<div className="animate-cloud-c absolute -right-[10%] -bottom-24 h-80 w-[55%] rounded-[100%] bg-[#e65376]/22 blur-[76px]" />
 				<div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/35 to-transparent" />
 			</div>
 
@@ -58,14 +61,9 @@ export function CloudWaveFooter({
 				<FooterCtaBanner ctaLabel={ctaLabel} ctaHref={ctaHref} />
 
 				<div className="flex flex-col justify-between gap-10 pt-8 pb-10 lg:flex-row lg:items-end lg:pt-14 lg:pb-12">
-					{/* Bottom-Left: Minimal Brand, Quiet Contact Icons, Calm Toggle & Copyright */}
+					{/* Bottom-Left: Official Logo, Quiet Contact Icons & Copyright */}
 					<div className="space-y-4">
-						<Link
-							href="/"
-							className="inline-block text-lg font-medium tracking-tight text-ink hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
-						>
-							{siteName}
-						</Link>
+						<BrandWordmark siteName={siteName} logoUrl={logoUrl} logoAlt={logoAlt} />
 
 						<div className="flex items-center gap-4 text-ink">
 							<a

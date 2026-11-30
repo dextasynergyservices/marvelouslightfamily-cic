@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { Sparkles } from "lucide-react";
+import { Heart } from "lucide-react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
 	AccentHeadline,
@@ -60,7 +60,7 @@ describe("Design System primitives", () => {
 	it("renders FramedSection, ServiceTagPill, MetricBadge, and FadeMaskImage placeholder", () => {
 		render(
 			<FramedSection surface="ice">
-				<ServiceTagPill label="No diagnosis required" tone="gold" icon={Sparkles} />
+				<ServiceTagPill label="No diagnosis required" tone="gold" icon={Heart} />
 				<MetricBadge value="Thursdays & Fridays" label="4:00 PM – 6:00 PM" />
 				<FadeMaskImage src={null} alt="Brilliant Minds play space" />
 			</FramedSection>,

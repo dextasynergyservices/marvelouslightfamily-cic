@@ -205,6 +205,33 @@ export const contactSplitSchema = z.object({
 	invitationQuote: z.string().min(1),
 });
 
+export const aboutHeroSchema = z.object({
+	sectionType: z.literal("about_hero"),
+	headline: z.string().min(1),
+	accentPhrase: z.string().optional(),
+	subtitle: z.string().min(1),
+	primaryCta: ctaLinkSchema,
+	imageUrl: z.string().min(1),
+	imageAlt: z.string().min(1),
+});
+
+export const founderStorySchema = z.object({
+	sectionType: z.literal("founder_story"),
+	heading: z.string().min(1),
+	storyBlocks: z.array(
+		z.object({
+			heading: z.string().min(1),
+			paragraphs: z.array(z.string().min(1)),
+		}),
+	),
+	founderName: z.string().min(1),
+	founderRole: z.string().min(1),
+	portraitUrl: z.string().min(1),
+	portraitAlt: z.string().min(1),
+	credentialsLabel: z.string().min(1),
+	credentials: z.array(z.string().min(1)),
+});
+
 export const pageSectionContentSchema = z.discriminatedUnion("sectionType", [
 	heroExpandingSchema,
 	editorialHoverListSchema,
@@ -222,6 +249,8 @@ export const pageSectionContentSchema = z.discriminatedUnion("sectionType", [
 	partnersStripSchema,
 	richTextBlockSchema,
 	contactSplitSchema,
+	aboutHeroSchema,
+	founderStorySchema,
 ]);
 
 export type PageSectionContent = z.infer<typeof pageSectionContentSchema>;

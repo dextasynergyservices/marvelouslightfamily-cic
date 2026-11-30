@@ -43,7 +43,7 @@ export function AdminNotificationEmail({
 			badgeLabel={KIND_LABELS[kind]}
 			heading={subjectTitle}
 			subtitle={`Status: ${statusBadge}`}
-			accentColor="#e6006b"
+			accentColor="#e65376"
 			appUrl={appUrl}
 		>
 			<Text style={emailStyles.paragraph}>

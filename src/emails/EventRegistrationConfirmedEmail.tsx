@@ -30,7 +30,7 @@ export function EventRegistrationConfirmedEmail({
 			badgeLabel="Event Registration Confirmed"
 			heading="We Look Forward to Welcoming Your Family"
 			subtitle={eventTitle}
-			accentColor="#008088"
+			accentColor="#13a5b8"
 			appUrl={appUrl}
 		>
 			<Text style={emailStyles.paragraph}>Dear {recipientName},</Text>
