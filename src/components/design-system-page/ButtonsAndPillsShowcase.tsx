@@ -1,4 +1,4 @@
-import { HeartHandshake, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { Compass, Heart, HeartHandshake, ShieldCheck, Users } from "lucide-react";
 import {
 	AccentHeadline,
 	CalmModeToggle,
@@ -61,7 +61,7 @@ export function ButtonsAndPillsShowcase() {
 							ServiceTagPill &amp; MetricBadge
 						</h3>
 						<div className="flex flex-wrap gap-2">
-							<ServiceTagPill label="Sensory Activities" tone="neutral" icon={Sparkles} />
+							<ServiceTagPill label="Sensory Activities" tone="neutral" icon={Compass} />
 							<ServiceTagPill label="Inclusive Play" tone="ice" icon={Users} />
 							<ServiceTagPill label="Featured Support" tone="gold" />
 							<ServiceTagPill label="Safe Spaces" tone="navy" icon={ShieldCheck} />
@@ -80,7 +80,7 @@ export function ButtonsAndPillsShowcase() {
 								value="100% Inclusive"
 								label="No formal diagnosis required"
 								tone="teal"
-								icon={Sparkles}
+								icon={Heart}
 							/>
 						</div>
 					</div>

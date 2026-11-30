@@ -1,4 +1,4 @@
-import { ArrowUpRight, Calendar, MapPin, Sparkles } from "lucide-react";
+import { ArrowUpRight, Calendar, MapPin, Users } from "lucide-react";
 import Link from "next/link";
 import { PillButton, resolveLucideIcon, ServiceTagPill } from "@/components/design-system";
 import type { MegamenuHeaderConfig, MegamenuResourceCard } from "@/db/schema/cms";
@@ -82,7 +82,7 @@ export function ResourcesMegamenu({
 				<div className="flex flex-col justify-between rounded-[16px] bg-brand-navy p-5 text-white shadow-sm">
 					<div>
 						<span className="inline-flex items-center gap-1.5 rounded-full bg-brand-gold px-3 py-1 text-[11px] font-bold tracking-wide text-brand-navy uppercase">
-							<Sparkles className="size-3" aria-hidden="true" />
+							<Users className="size-3" aria-hidden="true" />
 							<span>Weekly Hub</span>
 						</span>
 						<h3 className="mt-3 text-base font-semibold text-white">

@@ -27,7 +27,7 @@ export function AdminInviteEmail({
 			badgeLabel="Staff Invitation"
 			heading="You Are Invited to the Admin Portal"
 			subtitle={`Assigned Role: ${roleDisplay}`}
-			accentColor="#002870"
+			accentColor="#77498a"
 			appUrl={appUrl}
 		>
 			<Text style={emailStyles.paragraph}>Hello,</Text>

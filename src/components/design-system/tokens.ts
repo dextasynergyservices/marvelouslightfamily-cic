@@ -15,7 +15,7 @@ import {
 	Puzzle,
 	ShieldCheck,
 	Smile,
-	Sparkles,
+	Sun,
 	Users,
 } from "lucide-react";
 
@@ -79,14 +79,14 @@ const ICON_MAP: Record<string, LucideIcon> = {
 	Puzzle,
 	ShieldCheck,
 	Smile,
-	Sparkles,
+	Sun,
 	Users,
 };
 
-/** Maps CMS icon names to Lucide icon components, defaulting safely to `Sparkles`. */
+/** Maps CMS icon names to Lucide icon components, defaulting safely to `Heart`. */
 export function resolveLucideIcon(name?: string | null): LucideIcon {
 	if (!name) {
-		return Sparkles;
+		return Heart;
 	}
-	return ICON_MAP[name] ?? Sparkles;
+	return ICON_MAP[name] ?? Heart;
 }

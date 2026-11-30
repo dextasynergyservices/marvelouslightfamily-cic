@@ -29,7 +29,7 @@ export function EventWaitlistedEmail({
 			badgeLabel="Event Waitlist"
 			heading="You Have Been Added to the Waitlist"
 			subtitle={eventTitle}
-			accentColor="#f87000"
+			accentColor="#ee9f0b"
 			appUrl={appUrl}
 		>
 			<Text style={emailStyles.paragraph}>Dear {recipientName},</Text>

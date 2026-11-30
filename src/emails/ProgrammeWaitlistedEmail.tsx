@@ -29,7 +29,7 @@ export function ProgrammeWaitlistedEmail({
 			badgeLabel="Programme Waitlist"
 			heading={`Waitlist Confirmation for ${programmeTitle}`}
 			subtitle={scheduleLabel}
-			accentColor="#8a208e"
+			accentColor="#77498a"
 			appUrl={appUrl}
 		>
 			<Text style={emailStyles.paragraph}>Dear {recipientName},</Text>

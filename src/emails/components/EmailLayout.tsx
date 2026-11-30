@@ -28,7 +28,7 @@ export function EmailLayout({
 	badgeLabel = "Marvellous Light Family CIC",
 	heading,
 	subtitle,
-	accentColor = "#008088",
+	accentColor = "#13a5b8",
 	appUrl,
 	children,
 }: EmailLayoutProps) {
@@ -108,8 +108,8 @@ export const emailStyles = {
 		color: "#475569",
 	} satisfies React.CSSProperties,
 	detailsBox: {
-		backgroundColor: "#f4fbff",
-		border: "1px solid #cce6f4",
+		backgroundColor: "#f4fbfd",
+		border: "1px solid #ccebf0",
 		borderRadius: "12px",
 		padding: "16px 18px",
 		margin: "18px 0",
@@ -120,17 +120,17 @@ export const emailStyles = {
 		fontWeight: 700,
 		letterSpacing: "0.06em",
 		textTransform: "uppercase",
-		color: "#002870",
+		color: "#77498a",
 	} satisfies React.CSSProperties,
 	detailRow: {
 		margin: "0 0 6px",
 		fontSize: "14px",
 		lineHeight: "21px",
-		color: "#0f172a",
+		color: "#000000",
 	} satisfies React.CSSProperties,
 	primaryButton: {
 		display: "inline-block",
-		backgroundColor: "#008088",
+		backgroundColor: "#13a5b8",
 		color: "#ffffff",
 		fontSize: "14px",
 		fontWeight: 700,
@@ -141,7 +141,7 @@ export const emailStyles = {
 	} satisfies React.CSSProperties,
 	navyButton: {
 		display: "inline-block",
-		backgroundColor: "#002870",
+		backgroundColor: "#77498a",
 		color: "#ffffff",
 		fontSize: "14px",
 		fontWeight: 700,
@@ -151,8 +151,8 @@ export const emailStyles = {
 		margin: "10px 0 6px",
 	} satisfies React.CSSProperties,
 	highlightBanner: {
-		backgroundColor: "#fff8db",
-		border: "1px solid #f8d000",
+		backgroundColor: "#fef6e4",
+		border: "1px solid #ee9f0b",
 		borderRadius: "12px",
 		padding: "14px 16px",
 		margin: "16px 0",
@@ -161,7 +161,7 @@ export const emailStyles = {
 
 const styles = {
 	body: {
-		backgroundColor: "#f4fbff",
+		backgroundColor: "#f4fbfd",
 		margin: "0",
 		padding: "28px 12px",
 		fontFamily: "Manrope, Arial, Helvetica, sans-serif",
@@ -172,10 +172,10 @@ const styles = {
 		backgroundColor: "#ffffff",
 		borderRadius: "20px",
 		overflow: "hidden",
-		border: "1px solid #d8e6f3",
+		border: "1px solid #e2e8f0",
 	} satisfies React.CSSProperties,
 	headerBanner: {
-		backgroundColor: "#002870",
+		backgroundColor: "#77498a",
 		padding: "28px 32px 24px",
 		color: "#ffffff",
 	} satisfies React.CSSProperties,
@@ -184,15 +184,15 @@ const styles = {
 		fontSize: "11px",
 		fontWeight: 700,
 		letterSpacing: "0.14em",
-		color: "#93e5eb",
+		color: "#e2f5f8",
 	} satisfies React.CSSProperties,
 	badgePill: {
 		display: "inline-block",
 		margin: "0 0 12px",
 		padding: "4px 12px",
 		borderRadius: "9999px",
-		backgroundColor: "rgba(255, 255, 255, 0.14)",
-		color: "#f8d000",
+		backgroundColor: "rgba(255, 255, 255, 0.16)",
+		color: "#ee9f0b",
 		fontSize: "12px",
 		fontWeight: 700,
 	} satisfies React.CSSProperties,
@@ -207,7 +207,7 @@ const styles = {
 		margin: "8px 0 0",
 		fontSize: "14px",
 		lineHeight: "20px",
-		color: "#d8f0f8",
+		color: "#e2f5f8",
 	} satisfies React.CSSProperties,
 	accentStripe: {
 		height: "5px",
@@ -222,13 +222,13 @@ const styles = {
 	} satisfies React.CSSProperties,
 	footer: {
 		padding: "20px 32px 28px",
-		backgroundColor: "#fafdff",
+		backgroundColor: "#f9fdfe",
 	} satisfies React.CSSProperties,
 	footerOrg: {
 		margin: "0 0 6px",
 		fontSize: "13px",
 		fontWeight: 700,
-		color: "#002870",
+		color: "#77498a",
 	} satisfies React.CSSProperties,
 	footerAddress: {
 		margin: "0 0 4px",
@@ -245,10 +245,10 @@ const styles = {
 	footerLinks: {
 		margin: "0",
 		fontSize: "12px",
-		color: "#008088",
+		color: "#13a5b8",
 	} satisfies React.CSSProperties,
 	footerLink: {
-		color: "#008088",
+		color: "#13a5b8",
 		fontWeight: 600,
 		textDecoration: "underline",
 	} satisfies React.CSSProperties,
