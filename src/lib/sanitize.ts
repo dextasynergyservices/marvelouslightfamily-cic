@@ -1,4 +1,5 @@
 import DOMPurify from "isomorphic-dompurify";
+import { cacheLife } from "next/cache";
 
 const ALLOWED_TAGS = [
 	"p",
@@ -52,6 +53,16 @@ export function sanitizeRichHtml(dirtyHtml: string): string {
 		ALLOW_DATA_ATTR: false,
 		ALLOWED_URI_REGEXP,
 	});
+}
+
+/**
+ * Cached async wrapper for Server Components under Next.js 16 `cacheComponents: true`
+ * so `jsdom` initialization inside `isomorphic-dompurify` runs cleanly inside a cache boundary.
+ */
+export async function sanitizeRichHtmlCached(dirtyHtml: string): Promise<string> {
+	"use cache";
+	cacheLife("max");
+	return sanitizeRichHtml(dirtyHtml);
 }
 
 /** Converts rich HTML into clean plain text suitable for transactional email fallbacks. */

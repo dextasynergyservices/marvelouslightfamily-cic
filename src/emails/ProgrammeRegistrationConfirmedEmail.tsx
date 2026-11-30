@@ -32,7 +32,7 @@ export function ProgrammeRegistrationConfirmedEmail({
 			badgeLabel="Programme Registration Confirmed"
 			heading={`Welcome to ${programmeTitle}`}
 			subtitle="Non-clinical, warm community support for SEND children & families"
-			accentColor="#008088"
+			accentColor="#13a5b8"
 			appUrl={appUrl}
 		>
 			<Text style={emailStyles.paragraph}>Dear {recipientName},</Text>

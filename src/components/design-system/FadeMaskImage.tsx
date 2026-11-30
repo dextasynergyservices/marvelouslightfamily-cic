@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import { Image as ImageIcon } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +44,7 @@ export function FadeMaskImage({
 				/>
 			) : (
 				<div className="flex size-full flex-col items-center justify-center gap-2 px-6 text-center text-brand-navy/60">
-					<Sparkles className="size-8 text-brand-teal" aria-hidden="true" />
+					<ImageIcon className="size-8 text-brand-teal" aria-hidden="true" />
 					<span className="text-xs font-medium">{alt}</span>
 				</div>
 			)}

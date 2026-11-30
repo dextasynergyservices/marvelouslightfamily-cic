@@ -41,9 +41,9 @@ export const SEED_SITE_SETTINGS: {
 	id: "default",
 	siteName: "Marvellous Light Family CIC",
 	tagline: "Creating spaces where every child is valued, supported and able to thrive",
-	logoUrl: null,
+	logoUrl: "/images/logo-color.png",
 	logoAlt: "Marvellous Light Family CIC logo",
-	faviconUrl: null,
+	faviconUrl: "/images/logo-color.png",
 	contactPhone: "07574 321897",
 	contactEmail: "marvellouslightfamilycic@gmail.com",
 	venueName: "Kingstanding Methodist Church Centre",
@@ -52,15 +52,15 @@ export const SEED_SITE_SETTINGS: {
 	lotteryAttributionText: "Supported by The National Lottery Community Fund",
 	lotteryLogoUrl: null,
 	themeTokensJson: {
-		brandNavy: "#002870",
-		brandMidnight: "#001845",
-		brandTeal: "#008088",
-		brandTealLight: "#00a0a8",
-		brandTealDark: "#006870",
-		brandSky: "#01a0fb",
-		brandIce: "#d8f0f8",
-		brandIceSoft: "#f4fbff",
-		brandGold: "#f8d000",
+		brandNavy: "#77498a",
+		brandMidnight: "#4e2d5c",
+		brandTeal: "#13a5b8",
+		brandTealLight: "#32bed0",
+		brandTealDark: "#0e8291",
+		brandSky: "#13a5b8",
+		brandIce: "#e2f5f8",
+		brandIceSoft: "#f4fbfd",
+		brandGold: "#ee9f0b",
 	},
 	motionDefaultsJson: {
 		customCursorEnabled: true,
@@ -72,7 +72,7 @@ export const SEED_SITE_SETTINGS: {
 		text: "Brilliant Minds Family Hub • Weekly Thursdays & Fridays, 4:00 PM – 6:00 PM (Ages 6–12) • No formal diagnosis needed",
 		ctaLabel: "Register Now",
 		ctaHref: "/programmes/brilliant-minds-family-hub",
-		bgColor: "#002870",
+		bgColor: "#77498a",
 	},
 	socialLinksJson: [
 		{ platform: "email", label: "Email Us", href: "mailto:marvellouslightfamilycic@gmail.com" },
@@ -259,7 +259,7 @@ export const SEED_SERVICES: SeedServiceItem[] = [
 			"Calm, tactile and multi-sensory stations designed around sensory processing differences so every child can regulate, explore and participate comfortably.",
 		heroHeadline: "Thoughtful sensory activities shaped around each child",
 		accentPhrase: "sensory activities",
-		iconName: "Sparkles",
+		iconName: "Sun",
 		activityPillsJson: [
 			"Tactile play stations",
 			"Sensory processing support",
@@ -274,7 +274,7 @@ export const SEED_SERVICES: SeedServiceItem[] = [
 					title: "Multi-Sensory Exploration",
 					description:
 						"Hands-on tactile trays, soft lighting, sound-aware spaces, and visual discovery activities.",
-					iconName: "Sparkles",
+					iconName: "Sun",
 				},
 				{
 					title: "Regulation & Quiet Spaces",
@@ -969,35 +969,190 @@ export const SEED_PAGES: SeedPageDef[] = [
 		pageType: "system",
 		seoTitle: "About Marvellous Light Family CIC",
 		seoDescription:
-			"Learn about our vision, mission, core values, safeguarding commitment and faith-informed foundation welcoming families of all backgrounds.",
+			"Discover Marvellous Light Family CIC's vision, mission, core values, founder story, safeguarding commitment and Brilliant Minds Family Hub in Kingstanding, Birmingham.",
 		sections: [
 			{
 				sectionKey: "about-hero",
-				sectionType: "bento_grid",
+				sectionType: "about_hero",
 				sortOrder: 1,
 				content: {
+					sectionType: "about_hero",
+					headline: "Creating spaces where every child is valued and supported",
+					accentPhrase: "every child",
+					subtitle:
+						"Marvellous Light Family CIC is a community-focused organisation established to support children, young people and families through inclusive, creative, sensory and wellbeing-focused activities—building confidence, friendships and a genuine sense of belonging.",
+					primaryCta: {
+						label: "Explore Brilliant Minds Hub",
+						href: "/programmes/brilliant-minds-family-hub",
+					},
+					imageUrl: "/images/about/hero-community.jpg",
+					imageAlt:
+						"Children, parents and community coordinators smiling together around an inclusive creative table",
+				},
+			},
+			{
+				sectionKey: "about-founder",
+				sectionType: "founder_story",
+				sortOrder: 2,
+				content: {
+					sectionType: "founder_story",
+					heading: "About the Founder",
+					storyBlocks: [
+						{
+							heading: "Why Marvellous Light Family CIC Began",
+							paragraphs: [
+								"Marvellous Light Family CIC was born out of a deep desire to create welcoming spaces in Birmingham where children who experience barriers to participation feel genuinely accepted for who they are.",
+								"Rather than focusing only on what a child finds difficult, we set out to build joyful, sensory-aware community rooms where parents and carers can exhale, connect with others who understand, and never have to navigate challenges alone.",
+							],
+						},
+						{
+							heading: "Child-Centred & Strengths-Based",
+							paragraphs: [
+								"In every session, we start with a simple question: “Who is this child, what do they enjoy, what are they good at, and what support will help them thrive?”",
+								"Supported by The National Lottery Community Fund, our flagship Brilliant Minds Family Hub runs weekly every Thursday and Friday (4:00 PM – 6:00 PM) at Kingstanding Methodist Church Centre as the first step in a long-term commitment to families, local schools and community partners.",
+							],
+						},
+					],
+					founderName: "Founder & Director",
+					founderRole: "Marvellous Light Family CIC",
+					portraitUrl: "/images/about/founder-portrait.jpg",
+					portraitAlt: "Monochrome portrait of the Founder of Marvellous Light Family CIC",
+					credentialsLabel: "Based in:",
+					credentials: ["Kingstanding, B44", "CIC"],
+				},
+			},
+			{
+				sectionKey: "about-vision-mission",
+				sectionType: "bento_grid",
+				sortOrder: 3,
+				content: {
 					sectionType: "bento_grid",
-					eyebrow: "Who We Are",
-					heading: "A community where every child is valued, included and able to thrive",
-					accentPhrase: "valued, included",
+					eyebrow: "Vision, Mission & Core Values",
+					heading: "Built on inclusion, dignity, compassion, creativity and hope",
+					accentPhrase: "inclusion, dignity",
 					cards: [
 						{
 							title: "Our Vision",
-							badge: "Vision",
+							badge: "Every Child",
 							description:
-								"“A community where every child is valued, included and able to thrive.”",
-						},
-						{
-							title: "Who We Are",
-							badge: "CIC",
-							description:
-								"A community-focused organisation established to support children, young people and families through inclusive, creative, sensory and wellbeing-focused activities.",
+								"“A community where every child is valued, included and able to thrive.” We believe every child has unique strengths, abilities and potential.",
+							bullets: [
+								"Environments where children feel accepted for who they are",
+								"Practical support to participate, develop and thrive",
+							],
 						},
 						{
 							title: "Our Mission",
-							badge: "7 Outcomes",
+							badge: "7 Core Outcomes",
 							description:
-								"Inclusive opportunities promoting emotional wellbeing, confidence, friendships, creativity, communication, independence and positive family relationships.",
+								"Our mission is to provide inclusive community opportunities that actively promote holistic growth across children and families:",
+							bullets: [
+								"Emotional wellbeing",
+								"Confidence and self-esteem",
+								"Social connection and friendships",
+								"Creativity and self-expression",
+								"Communication and participation",
+								"Independence and life skills",
+								"Positive relationships between children, parents, carers and community",
+							],
+						},
+						{
+							title: "Our Five Core Values",
+							badge: "Guiding Ethos",
+							description:
+								"Five foundational values shape every workshop, Hub afternoon and SEND support placement we deliver:",
+							bullets: [
+								"Inclusion – Every child and family matters.",
+								"Dignity – We respect every individual and recognise their unique strengths.",
+								"Compassion – We listen, understand and support without judgement.",
+								"Creativity – Creative and practical activities help children learn and express themselves.",
+								"Hope – Every child has potential and positive change is possible.",
+							],
+						},
+					],
+				},
+			},
+			{
+				sectionKey: "about-support-impact",
+				sectionType: "bento_grid",
+				sortOrder: 4,
+				content: {
+					sectionType: "bento_grid",
+					eyebrow: "Who We Support & Expected Impact",
+					heading: "Welcoming families with or without a formal diagnosis",
+					accentPhrase: "formal diagnosis",
+					cards: [
+						{
+							title: "Who We Support",
+							badge: "No Diagnosis Required",
+							description:
+								"Supporting children experiencing additional barriers to participation, including SEND and neurodivergent needs—welcoming families regardless of race, ethnicity, religion, sex, disability or background.",
+							bullets: [
+								"Autism / autistic needs & ADHD",
+								"Dyslexia, dyspraxia & learning disabilities or learning needs",
+								"Speech, language and communication needs",
+								"Sensory processing differences",
+								"Social and emotional support needs",
+							],
+						},
+						{
+							title: "Supporting Parents & Carers",
+							badge: "8 Family Goals",
+							description:
+								"Supporting a child with additional needs can feel isolating. We create practical, warm pathways for parents and carers to:",
+							bullets: [
+								"Meet other families and build supportive relationships",
+								"Share experiences and feel connected to a supportive community",
+								"Access practical information and learn strategies that help at home",
+								"Attend relevant workshops and receive trusted signposting",
+							],
+						},
+						{
+							title: "Our Community Impact",
+							badge: "Birmingham Focus",
+							description:
+								"Through Brilliant Minds Family Hub and growing school and community partnerships, our work contributes towards:",
+							bullets: [
+								"Reduced isolation for families",
+								"Increased confidence among children, parents and carers",
+								"Stronger friendships and social connections",
+								"Greater inclusion and improved participation opportunities",
+								"Greater community understanding and acceptance of SEND and neurodiversity",
+							],
+						},
+					],
+				},
+			},
+			{
+				sectionKey: "about-team",
+				sectionType: "team_grid",
+				sortOrder: 5,
+				content: {
+					sectionType: "team_grid",
+					eyebrow: "Our Team & Support Workers",
+					heading: "People, not just a programme",
+					subtitle:
+						"Caring coordinators, trained non-clinical SEND support staff and local volunteers working alongside Birmingham families across our Hub, homes, schools and nurseries.",
+					members: [
+						{
+							name: "SEND Support Lead",
+							role: "Homes, Schools & Nurseries",
+							bio: "Coordinates recruited and trained non-clinical SEND support workers across family homes and educational settings.",
+						},
+						{
+							name: "Sensory & Play Coordinator",
+							role: "Brilliant Minds Family Hub",
+							bio: "Designs tactile, sensory-friendly play stations and calm regulation corners tailored to each child.",
+						},
+						{
+							name: "Family Engagement Lead",
+							role: "Parent Workshops & Signposting",
+							bio: "Welcomes parents and carers with coffee, peer circles, practical home strategies and local service pathways.",
+						},
+						{
+							name: "Community Partnerships",
+							role: "Schools & Volunteers",
+							bio: "Builds collaborative relationships across Kingstanding, local schools, community venues and volunteers.",
 						},
 					],
 				},
@@ -1005,7 +1160,7 @@ export const SEED_PAGES: SeedPageDef[] = [
 			{
 				sectionKey: "about-safeguarding",
 				sectionType: "safeguarding_block",
-				sortOrder: 2,
+				sortOrder: 6,
 				content: {
 					sectionType: "safeguarding_block",
 					eyebrow: "Safety First",
@@ -1023,14 +1178,14 @@ export const SEED_PAGES: SeedPageDef[] = [
 			{
 				sectionKey: "about-faith",
 				sectionType: "faith_foundation",
-				sortOrder: 3,
+				sortOrder: 7,
 				content: {
 					sectionType: "faith_foundation",
 					eyebrow: "Our Foundation",
 					heading: "Our Faith-Informed Inspiration",
 					scriptureReference:
 						"1 Peter 2:9 — “...called out of darkness into his marvellous light.”",
-					body: "Our faith inspires our desire to bring hope, compassion and positive change into families' lives.",
+					body: "Our faith is part of the inspiration behind the organisation and our desire to bring hope, compassion and positive change into families' lives.",
 					inclusivityNote:
 						"Marvellous Light Family CIC is a community organisation, not a church group. We welcome people from all backgrounds, beliefs and faiths, including people who have no religious belief.",
 				},
@@ -1038,17 +1193,40 @@ export const SEED_PAGES: SeedPageDef[] = [
 			{
 				sectionKey: "about-partners",
 				sectionType: "partners_strip",
-				sortOrder: 4,
+				sortOrder: 8,
 				content: {
 					sectionType: "partners_strip",
 					heading: "Supported By & Working With Our Community",
 					description:
-						"Meaningful community work is stronger when families, schools, professionals, volunteers and funders work together.",
+						"Brilliant Minds Family Hub meets weekly every Thursday and Friday (4:00 PM – 6:00 PM) at Kingstanding Methodist Church Centre (371 Kings Rd, Birmingham B44 0TF)—only the beginning of our long-term vision to grow carefully by listening to what local families need.",
 					partners: [
 						{ name: "The National Lottery Community Fund", role: "Principal Project Funder" },
-						{ name: "Kingstanding Methodist Church Centre", role: "Community Venue Partner" },
-						{ name: "Local Schools, Nurseries & Volunteers", role: "Community Partners" },
+						{
+							name: "Kingstanding Methodist Church",
+							role: "Launch Venue Partner (371 Kings Road, B44 0TF)",
+						},
+						{
+							name: "Schools, Professionals & Volunteers",
+							role: "Shared Knowledge & Community Partnerships",
+						},
 					],
+				},
+			},
+			{
+				sectionKey: "about-invitation",
+				sectionType: "cta_banner",
+				sortOrder: 9,
+				content: {
+					sectionType: "cta_banner",
+					headline:
+						"Together, we can create a community where every child is seen, valued and given the opportunity to thrive",
+					accentPhrase: "seen, valued",
+					subtitle:
+						"Whether through volunteering, school partnership, attending sessions or sharing our work with another family, join us on this journey.",
+					primaryCta: {
+						label: "Join Our Journey",
+						href: "/contact",
+					},
 				},
 			},
 		],
@@ -1458,9 +1636,9 @@ export const SEED_EVENTS: SeedEventDef[] = [
 ];
 
 export const SEED_BLOG_CATEGORIES = [
-	{ slug: "send-inclusion", name: "SEND & Neurodiversity", accentColor: "#008088", sortOrder: 1 },
-	{ slug: "parent-support", name: "Parent & Carer Support", accentColor: "#8a208e", sortOrder: 2 },
-	{ slug: "hub-updates", name: "Hub Updates", accentColor: "#01a0fb", sortOrder: 3 },
+	{ slug: "send-inclusion", name: "SEND & Neurodiversity", accentColor: "#13a5b8", sortOrder: 1 },
+	{ slug: "parent-support", name: "Parent & Carer Support", accentColor: "#77498a", sortOrder: 2 },
+	{ slug: "hub-updates", name: "Hub Updates", accentColor: "#e65376", sortOrder: 3 },
 ];
 
 export const SEED_BLOG_POST = {

@@ -21,7 +21,7 @@ export function AdminPasswordResetEmail({
 			badgeLabel="Account Security"
 			heading="Password Reset Request"
 			subtitle="Marvellous Light Family CIC Admin Portal"
-			accentColor="#f8d000"
+			accentColor="#ee9f0b"
 			appUrl={appUrl}
 		>
 			<Text style={emailStyles.paragraph}>Hello {recipientName},</Text>

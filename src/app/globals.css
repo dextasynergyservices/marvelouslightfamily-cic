@@ -11,34 +11,35 @@
 	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 	--font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
-	/* Core Roveia-Mapped Surfaces & Ink */
-	--color-ink: #101010;
-	--color-ink-muted: rgb(16 16 16 / 0.64);
-	--color-ink-subtle: rgb(16 16 16 / 0.4);
-	--color-ink-divider: rgb(16 16 16 / 0.15);
+	/* Core Brand Surfaces & Ink */
+	--color-ink: #000000;
+	--color-ink-muted: rgb(0 0 0 / 0.64);
+	--color-ink-subtle: rgb(0 0 0 / 0.42);
+	--color-ink-divider: rgb(0 0 0 / 0.14);
 
 	--color-canvas: #ffffff;
 	--color-smoke: #f2f2f2;
 	--color-card-neutral: #eeeeee;
-	--color-card-hover: #eaf6fc;
+	--color-card-hover: #eef8fa;
 
-	/* Marvellous Light Flyer Brand Tokens (overridable via Admin CSS variables) */
-	--color-brand-navy: var(--ml-brand-navy, #002870);
-	--color-brand-midnight: var(--ml-brand-midnight, #001845);
-	--color-brand-teal: var(--ml-brand-teal, #008088);
-	--color-brand-teal-light: var(--ml-brand-teal-light, #00a0a8);
-	--color-brand-teal-dark: var(--ml-brand-teal-dark, #006870);
-	--color-brand-sky: var(--ml-brand-sky, #01a0fb);
-	--color-brand-ice: var(--ml-brand-ice, #d8f0f8);
-	--color-brand-ice-soft: var(--ml-brand-ice-soft, #f4fbff);
+	/* Official Marvellous Light Family CIC 5-Color Brand Palette (#13A5B8, #E65376, #000000, #77498A, #EE9F0B) */
+	--color-brand-navy: var(--ml-brand-navy, #77498a);
+	--color-brand-midnight: var(--ml-brand-midnight, #4e2d5c);
+	--color-brand-teal: var(--ml-brand-teal, #13a5b8);
+	--color-brand-teal-light: var(--ml-brand-teal-light, #32bed0);
+	--color-brand-teal-dark: var(--ml-brand-teal-dark, #0e8291);
+	--color-brand-sky: var(--ml-brand-sky, #13a5b8);
+	--color-brand-ice: var(--ml-brand-ice, #e2f5f8);
+	--color-brand-ice-soft: var(--ml-brand-ice-soft, #f4fbfd);
 
-	/* Controlled Semantic & Flyer Accents */
-	--color-brand-gold: #f8d000;
-	--color-brand-magenta: #e6006b;
-	--color-brand-purple: #8a208e;
-	--color-brand-orange: #f87000;
-	--color-brand-mint: #e4f6ed;
-	--color-brand-emerald: #1a9c5b;
+	/* Official Secondary & Semantic Brand Accents */
+	--color-brand-gold: var(--ml-brand-gold, #ee9f0b);
+	--color-brand-magenta: #e65376;
+	--color-brand-coral: #e65376;
+	--color-brand-purple: #77498a;
+	--color-brand-orange: #ee9f0b;
+	--color-brand-mint: #e2f5f8;
+	--color-brand-emerald: #0e8291;
 
 	/* Roveia Framed Radii System */
 	--radius-pill: 9999px;
@@ -88,71 +89,71 @@
 
 :root {
 	--background: #ffffff;
-	--foreground: #101010;
+	--foreground: #000000;
 	--card: #ffffff;
-	--card-foreground: #101010;
+	--card-foreground: #000000;
 	--popover: #ffffff;
-	--popover-foreground: #101010;
-	--primary: #008088;
+	--popover-foreground: #000000;
+	--primary: #13a5b8;
 	--primary-foreground: #ffffff;
 	--secondary: #f2f2f2;
-	--secondary-foreground: #101010;
+	--secondary-foreground: #000000;
 	--muted: #eeeeee;
-	--muted-foreground: rgb(16 16 16 / 0.64);
-	--accent: #eaf6fc;
-	--accent-foreground: #002870;
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: rgb(16 16 16 / 0.12);
-	--input: rgb(16 16 16 / 0.15);
-	--ring: #01a0fb;
-	--chart-1: #008088;
-	--chart-2: #002870;
-	--chart-3: #01a0fb;
-	--chart-4: #f8d000;
-	--chart-5: #e6006b;
+	--muted-foreground: rgb(0 0 0 / 0.64);
+	--accent: #eef8fa;
+	--accent-foreground: #77498a;
+	--destructive: #e65376;
+	--border: rgb(0 0 0 / 0.12);
+	--input: rgb(0 0 0 / 0.15);
+	--ring: #13a5b8;
+	--chart-1: #13a5b8;
+	--chart-2: #77498a;
+	--chart-3: #e65376;
+	--chart-4: #ee9f0b;
+	--chart-5: #000000;
 	--radius: 0.625rem;
 	--sidebar: #ffffff;
-	--sidebar-foreground: #101010;
-	--sidebar-primary: #008088;
+	--sidebar-foreground: #000000;
+	--sidebar-primary: #13a5b8;
 	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: #eaf6fc;
-	--sidebar-accent-foreground: #002870;
-	--sidebar-border: rgb(16 16 16 / 0.1);
-	--sidebar-ring: #01a0fb;
+	--sidebar-accent: #eef8fa;
+	--sidebar-accent-foreground: #77498a;
+	--sidebar-border: rgb(0 0 0 / 0.1);
+	--sidebar-ring: #13a5b8;
 }
 
 .dark {
-	--background: #001845;
+	--background: #4e2d5c;
 	--foreground: #f2f2f2;
-	--card: #002870;
+	--card: #77498a;
 	--card-foreground: #f2f2f2;
-	--popover: #002870;
+	--popover: #77498a;
 	--popover-foreground: #f2f2f2;
-	--primary: #00a0a8;
+	--primary: #13a5b8;
 	--primary-foreground: #ffffff;
-	--secondary: #1e2538;
+	--secondary: #1e1624;
 	--secondary-foreground: #f2f2f2;
-	--muted: #1e2538;
-	--muted-foreground: rgb(255 255 255 / 0.7);
-	--accent: #006870;
+	--muted: #1e1624;
+	--muted-foreground: rgb(255 255 255 / 0.72);
+	--accent: #0e8291;
 	--accent-foreground: #ffffff;
-	--destructive: oklch(0.704 0.191 22.216);
+	--destructive: #e65376;
 	--border: rgb(255 255 255 / 0.12);
 	--input: rgb(255 255 255 / 0.18);
-	--ring: #01a0fb;
-	--chart-1: #00a0a8;
-	--chart-2: #01a0fb;
-	--chart-3: #f8d000;
-	--chart-4: #e6006b;
-	--chart-5: #8a208e;
-	--sidebar: #001845;
+	--ring: #13a5b8;
+	--chart-1: #13a5b8;
+	--chart-2: #77498a;
+	--chart-3: #e65376;
+	--chart-4: #ee9f0b;
+	--chart-5: #ffffff;
+	--sidebar: #4e2d5c;
 	--sidebar-foreground: #f2f2f2;
-	--sidebar-primary: #00a0a8;
+	--sidebar-primary: #13a5b8;
 	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: #002870;
+	--sidebar-accent: #77498a;
 	--sidebar-accent-foreground: #ffffff;
 	--sidebar-border: rgb(255 255 255 / 0.1);
-	--sidebar-ring: #01a0fb;
+	--sidebar-ring: #13a5b8;
 }
 
 @layer base {
@@ -176,9 +177,9 @@
 	background: linear-gradient(
 		180deg,
 		rgba(255, 255, 255, 0) 0%,
-		rgba(216, 240, 248, 0.35) 35%,
-		rgba(165, 218, 255, 0.72) 78%,
-		rgba(198, 232, 255, 0.58) 100%
+		rgba(226, 245, 248, 0.42) 38%,
+		rgba(19, 165, 184, 0.24) 76%,
+		rgba(119, 73, 138, 0.16) 100%
 	);
 }
 

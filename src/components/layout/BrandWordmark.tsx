@@ -1,4 +1,3 @@
-import { Sun } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -14,8 +13,8 @@ export interface BrandWordmarkProps {
 }
 
 /**
- * Reusable Marvellous Light Family CIC logo + wordmark linking to `/`,
- * adapting seamlessly between the compact floating pill navbar and dark/footer headers.
+ * Reusable Marvellous Light Family CIC official logo (`logo-color.png` / `logo-white.png`) linking to `/`,
+ * adapting seamlessly between the compact floating pill navbar, white footer, and dark headers.
  */
 export function BrandWordmark({
 	siteName,
@@ -26,54 +25,27 @@ export function BrandWordmark({
 	className,
 	onNavigate,
 }: BrandWordmarkProps) {
+	const resolvedLogo = inverted ? "/images/logo-white.png" : logoUrl || "/images/logo-color.png";
+
 	return (
 		<Link
 			href="/"
 			onClick={onNavigate}
+			aria-label={`${siteName} home`}
 			className={cn(
-				"inline-flex shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky",
+				"inline-flex shrink-0 items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal",
 				className,
 			)}
 		>
-			{logoUrl ? (
-				<Image
-					src={logoUrl}
-					alt={logoAlt ?? siteName}
-					width={compact ? 30 : 36}
-					height={compact ? 30 : 36}
-					className="rounded-full object-cover"
-				/>
-			) : (
-				<span
-					aria-hidden="true"
-					className={cn(
-						"flex items-center justify-center rounded-full shadow-xs",
-						compact ? "size-7" : "size-9",
-						inverted ? "bg-brand-gold text-brand-navy" : "bg-brand-navy text-brand-gold",
-					)}
-				>
-					<Sun className={compact ? "size-4" : "size-5"} />
-				</span>
-			)}
-
-			<span className="flex flex-col text-left leading-none">
-				<span
-					className={cn(
-						"font-semibold tracking-tight",
-						compact ? "text-xs sm:text-sm" : "text-sm sm:text-base",
-						inverted ? "text-white" : "text-brand-navy",
-					)}
-				>
-					{siteName}
-				</span>
-				{!compact ? (
-					<span
-						className={cn("mt-0.5 text-[11px]", inverted ? "text-brand-ice/80" : "text-ink-muted")}
-					>
-						Brilliant Minds Family Hub
-					</span>
-				) : null}
-			</span>
+			<Image
+				src={resolvedLogo}
+				alt={logoAlt ?? siteName}
+				width={compact ? 220 : 250}
+				height={compact ? 70 : 80}
+				priority
+				className={cn("w-auto object-contain", compact ? "h-11 sm:h-12" : "h-14 sm:h-16")}
+			/>
+			<span className="sr-only">{siteName}</span>
 		</Link>
 	);
 }

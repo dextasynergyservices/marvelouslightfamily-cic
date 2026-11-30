@@ -20,6 +20,11 @@ export const metadata: Metadata = {
 	},
 	description:
 		"Creating spaces where every child is valued, supported and able to thrive. Inclusive sensory, creative, social and parent support activities in Kingstanding, Birmingham.",
+	icons: {
+		icon: "/images/logo-color.png",
+		shortcut: "/images/logo-color.png",
+		apple: "/images/logo-color.png",
+	},
 };
 
 export default function RootLayout({

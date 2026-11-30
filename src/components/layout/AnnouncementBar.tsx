@@ -16,7 +16,7 @@ export function AnnouncementBar({ config }: { config: AnnouncementBarConfig }) {
 	}
 
 	const backgroundColor =
-		config.bgColor && HEX_COLOR_RE.test(config.bgColor) ? config.bgColor : "#002870";
+		config.bgColor && HEX_COLOR_RE.test(config.bgColor) ? config.bgColor : "#77498a";
 
 	return (
 		<section

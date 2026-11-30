@@ -25,7 +25,7 @@ export function ContactConfirmationEmail({
 			badgeLabel="Enquiry Received"
 			heading="Thank You for Getting in Touch"
 			subtitle="A member of our team will respond warmly as soon as possible"
-			accentColor="#01a0fb"
+			accentColor="#13a5b8"
 			appUrl={appUrl}
 		>
 			<Text style={emailStyles.paragraph}>Dear {recipientName},</Text>
