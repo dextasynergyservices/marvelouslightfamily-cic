@@ -1,7 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { hasLiveDatabaseUrl } from "@/db";
 import { CACHE_TAGS, invalidateCacheTags, MemoryTtlCache, serverMemoryCache } from "@/lib/cache";
 
 describe("Phase 1 Cache Layer", () => {
+	const originalDbUrl = process.env.DATABASE_URL;
+
+	afterEach(() => {
+		if (originalDbUrl === undefined) {
+			delete process.env.DATABASE_URL;
+		} else {
+			process.env.DATABASE_URL = originalDbUrl;
+		}
+	});
 	it("stores and retrieves entries within TTL and expires them afterwards", () => {
 		const cache = new MemoryTtlCache({ maxEntries: 10, defaultTtlMs: 1_000 });
 		cache.set("k1", { ok: true }, 1_000, 10_000);
@@ -37,5 +47,18 @@ describe("Phase 1 Cache Layer", () => {
 		expect(serverMemoryCache.get("event:session-2")).toBeUndefined();
 		expect(serverMemoryCache.get("service:sensory")).toEqual({ active: true });
 		serverMemoryCache.clear();
+	});
+
+	it("detects live vs placeholder DATABASE_URL for CI-safe builds", () => {
+		delete process.env.DATABASE_URL;
+		expect(hasLiveDatabaseUrl()).toBe(false);
+
+		process.env.DATABASE_URL =
+			"postgresql://placeholder:placeholder@localhost:5432/placeholder?sslmode=require";
+		expect(hasLiveDatabaseUrl()).toBe(false);
+
+		process.env.DATABASE_URL =
+			"postgresql://user:pass@ep-cool-sky.aws.neon.tech/neondb?sslmode=require";
+		expect(hasLiveDatabaseUrl()).toBe(true);
 	});
 });

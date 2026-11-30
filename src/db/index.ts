@@ -6,6 +6,12 @@ import * as schema from "./schema";
 const BUILD_PLACEHOLDER_URL =
 	"postgresql://placeholder:placeholder@localhost:5432/placeholder?sslmode=require";
 
+/** Returns true when a real runtime `DATABASE_URL` is configured (not empty or build placeholder). */
+export function hasLiveDatabaseUrl(): boolean {
+	const url = process.env.DATABASE_URL?.trim();
+	return Boolean(url && url !== BUILD_PLACEHOLDER_URL);
+}
+
 /**
  * Resolves the Neon PostgreSQL connection string.
  * Allows static Next.js build / unit-test evaluation without requiring a live DB socket,
