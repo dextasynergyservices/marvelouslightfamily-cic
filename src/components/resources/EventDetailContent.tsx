@@ -6,9 +6,9 @@ import {
 	Image as ImageIcon,
 	MapPin,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { AccentHeadline } from "@/components/design-system";
+import { AccentHeadline, SmartMedia } from "@/components/design-system";
+import { isRenderableMediaUrl } from "@/lib/media-url";
 import type { ResolvedEventItem } from "@/lib/queries/resources";
 import { sanitizeRichHtmlCached } from "@/lib/sanitize";
 import { SensoryAccessCard } from "./SensoryAccessCard";
@@ -30,9 +30,7 @@ const TIME_FORMATTER = new Intl.DateTimeFormat("en-GB", {
 /** Left `68%` column of `/events/[slug]` featuring breadcrumbs, cover frame, metadata, sanitized HTML, and sensory access notes. */
 export async function EventDetailContent({ event }: { event: ResolvedEventItem }) {
 	const safeHtml = await sanitizeRichHtmlCached(event.sanitizedHtml);
-	const hasImage =
-		Boolean(event.coverImageUrl) &&
-		(event.coverImageUrl?.startsWith("https://") || event.coverImageUrl?.startsWith("/"));
+	const hasImage = isRenderableMediaUrl(event.coverImageUrl);
 	const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
 		`${event.venueName}, ${event.venueAddress}`,
 	)}`;
@@ -77,9 +75,10 @@ export async function EventDetailContent({ event }: { event: ResolvedEventItem }
 
 			<div className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] bg-gradient-to-br from-[#F4FBFD] via-[#E2F5F8] to-[#BDE9F0]">
 				{hasImage && event.coverImageUrl ? (
-					<Image
+					<SmartMedia
 						src={event.coverImageUrl}
 						alt={event.coverImageAlt ?? event.title}
+						videoMode="ambient"
 						fill
 						preload
 						loading="eager"

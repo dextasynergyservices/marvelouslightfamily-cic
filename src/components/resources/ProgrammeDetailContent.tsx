@@ -6,9 +6,9 @@ import {
 	Image as ImageIcon,
 	MapPin,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { AccentHeadline } from "@/components/design-system";
+import { AccentHeadline, SmartMedia } from "@/components/design-system";
+import { isRenderableMediaUrl } from "@/lib/media-url";
 import type { ResolvedEventItem, ResolvedProgrammeItem } from "@/lib/queries/resources";
 import { sanitizeRichHtmlCached } from "@/lib/sanitize";
 import { SensoryAccessCard } from "./SensoryAccessCard";
@@ -29,9 +29,7 @@ export async function ProgrammeDetailContent({
 	linkedEvents: ResolvedEventItem[];
 }) {
 	const safeHtml = await sanitizeRichHtmlCached(programme.sanitizedHtml);
-	const hasImage =
-		Boolean(programme.coverImageUrl) &&
-		(programme.coverImageUrl?.startsWith("https://") || programme.coverImageUrl?.startsWith("/"));
+	const hasImage = isRenderableMediaUrl(programme.coverImageUrl);
 
 	return (
 		<div className="space-y-8">
@@ -74,9 +72,10 @@ export async function ProgrammeDetailContent({
 
 			<div className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] bg-gradient-to-br from-[#F4FBFD] via-[#E2F5F8] to-[#BDE9F0]">
 				{hasImage && programme.coverImageUrl ? (
-					<Image
+					<SmartMedia
 						src={programme.coverImageUrl}
 						alt={programme.coverImageAlt ?? programme.title}
+						videoMode="ambient"
 						fill
 						preload
 						loading="eager"

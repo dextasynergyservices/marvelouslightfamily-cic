@@ -104,3 +104,8 @@ export function useCalmMode(): CalmModeContextValue {
 	}
 	return ctx;
 }
+
+/** Optional Calm Mode reader that falls back to inactive defaults outside `CalmModeProvider`. */
+export function useOptionalCalmMode(): CalmModeContextValue | null {
+	return useContext(CalmModeContext);
+}

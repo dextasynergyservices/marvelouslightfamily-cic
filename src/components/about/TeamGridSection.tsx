@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { z } from "zod";
-import { AccentHeadline, FramedSection } from "@/components/design-system";
+import { AccentHeadline, FramedSection, SmartMedia } from "@/components/design-system";
+import { isRenderableMediaUrl, isVideoMediaUrl } from "@/lib/media-url";
 import type { teamGridSchema } from "@/lib/validators/sections";
 import { AboutReveal } from "./AboutReveal";
 
@@ -44,9 +44,7 @@ export function TeamGridSection({ data }: { data: TeamGridContent }) {
 
 					<div className="mx-auto grid max-w-[1160px] grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 sm:gap-y-14 lg:grid-cols-4">
 						{data.members.map((member) => {
-							const hasImage =
-								Boolean(member.imageUrl) &&
-								(member.imageUrl?.startsWith("https://") || member.imageUrl?.startsWith("/"));
+							const hasImage = isRenderableMediaUrl(member.imageUrl);
 
 							return (
 								<article
@@ -56,12 +54,17 @@ export function TeamGridSection({ data }: { data: TeamGridContent }) {
 								>
 									{hasImage && member.imageUrl ? (
 										<div className="relative size-28 overflow-hidden rounded-full bg-smoke sm:size-36">
-											<Image
+											<SmartMedia
 												src={member.imageUrl}
 												alt={member.name}
+												videoMode="card"
 												fill
 												sizes="144px"
-												className="object-cover object-top grayscale contrast-[1.05]"
+												className={
+													isVideoMediaUrl(member.imageUrl)
+														? "object-cover object-top"
+														: "object-cover object-top grayscale contrast-[1.05]"
+												}
 											/>
 										</div>
 									) : (

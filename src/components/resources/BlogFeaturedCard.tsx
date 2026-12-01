@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { SmartMedia } from "@/components/design-system";
+import { isRenderableMediaUrl } from "@/lib/media-url";
 import type { ResolvedBlogPost } from "@/lib/queries/resources";
 
 const DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
@@ -15,9 +16,7 @@ const DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
  * white feather fade blending seamlessly into the editorial text column.
  */
 export function BlogFeaturedCard({ post }: { post: ResolvedBlogPost }) {
-	const hasImage =
-		Boolean(post.coverImageUrl) &&
-		(post.coverImageUrl?.startsWith("https://") || post.coverImageUrl?.startsWith("/"));
+	const hasImage = isRenderableMediaUrl(post.coverImageUrl);
 	const dateLabel = post.publishedAt ? DATE_FORMATTER.format(new Date(post.publishedAt)) : null;
 
 	return (
@@ -29,9 +28,10 @@ export function BlogFeaturedCard({ post }: { post: ResolvedBlogPost }) {
 			>
 				<div className="relative w-[58%] shrink-0 overflow-hidden bg-gradient-to-br from-[#F4FBFD] via-[#E2F5F8] to-[#BDE9F0]">
 					{hasImage && post.coverImageUrl ? (
-						<Image
+						<SmartMedia
 							src={post.coverImageUrl}
 							alt={post.coverImageAlt ?? post.title}
+							videoMode="card"
 							fill
 							preload
 							loading="eager"

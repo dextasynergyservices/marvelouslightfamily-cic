@@ -1,7 +1,7 @@
 import { ChevronRight, Image as ImageIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { AccentHeadline } from "@/components/design-system";
+import { AccentHeadline, SmartMedia } from "@/components/design-system";
+import { isRenderableMediaUrl } from "@/lib/media-url";
 import type { ResolvedBlogPost } from "@/lib/queries/resources";
 
 const DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
@@ -17,9 +17,7 @@ const DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
  * and a `16:9` rounded cover image frame (ready for Admin uploads).
  */
 export function BlogArticleHeader({ post }: { post: ResolvedBlogPost }) {
-	const hasImage =
-		Boolean(post.coverImageUrl) &&
-		(post.coverImageUrl?.startsWith("https://") || post.coverImageUrl?.startsWith("/"));
+	const hasImage = isRenderableMediaUrl(post.coverImageUrl);
 	const dateLabel = post.publishedAt ? DATE_FORMATTER.format(new Date(post.publishedAt)) : null;
 
 	return (
@@ -71,9 +69,10 @@ export function BlogArticleHeader({ post }: { post: ResolvedBlogPost }) {
 
 				<div className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-[24px] bg-gradient-to-br from-[#F4FBFD] via-[#E2F5F8] to-[#BDE9F0] shadow-2xs">
 					{hasImage && post.coverImageUrl ? (
-						<Image
+						<SmartMedia
 							src={post.coverImageUrl}
 							alt={post.coverImageAlt ?? post.title}
+							videoMode="ambient"
 							fill
 							preload
 							loading="eager"

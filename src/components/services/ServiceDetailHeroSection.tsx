@@ -1,5 +1,4 @@
 import { ArrowLeft, CheckCircle2, MapPin, ShieldCheck } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { AboutReveal } from "@/components/about/AboutReveal";
 import {
@@ -7,7 +6,9 @@ import {
 	PillButton,
 	resolveLucideIcon,
 	ServiceTagPill,
+	SmartMedia,
 } from "@/components/design-system";
+import { isRenderableMediaUrl } from "@/lib/media-url";
 import type { ResolvedServiceItem } from "@/lib/queries/page-data";
 
 /**
@@ -16,9 +17,7 @@ import type { ResolvedServiceItem } from "@/lib/queries/page-data";
  * dark Service At-a-Glance card (eliminating empty image placeholders across all 7 slugs).
  */
 export function ServiceDetailHeroSection({ service }: { service: ResolvedServiceItem }) {
-	const hasImage =
-		Boolean(service.cardImageUrl) &&
-		(service.cardImageUrl?.startsWith("https://") || service.cardImageUrl?.startsWith("/"));
+	const hasImage = isRenderableMediaUrl(service.cardImageUrl);
 	const Icon = resolveLucideIcon(service.iconName);
 	const isSendStaff = service.slug === "send-support-staff";
 
@@ -79,9 +78,10 @@ export function ServiceDetailHeroSection({ service }: { service: ResolvedService
 							<div data-reveal className="lg:col-span-5">
 								{hasImage && service.cardImageUrl ? (
 									<div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-white shadow-sm">
-										<Image
+										<SmartMedia
 											src={service.cardImageUrl}
 											alt={service.title}
+											videoMode="ambient"
 											fill
 											preload
 											loading="eager"

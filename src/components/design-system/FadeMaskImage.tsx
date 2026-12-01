@@ -1,6 +1,6 @@
 import { Image as ImageIcon } from "lucide-react";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { SmartMedia } from "./SmartMedia";
 
 export interface FadeMaskImageProps {
 	src?: string | null;
@@ -34,9 +34,10 @@ export function FadeMaskImage({
 			)}
 		>
 			{src ? (
-				<Image
+				<SmartMedia
 					src={src}
 					alt={alt}
+					videoMode="card"
 					fill
 					preload={priority}
 					loading={priority ? "eager" : undefined}

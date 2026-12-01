@@ -1,4 +1,4 @@
-import { Image as ImageIcon } from "lucide-react";
+import { Image as ImageIcon, Trash2 } from "lucide-react";
 import type { UpdateSiteSettingsInput } from "@/lib/admin/settings";
 
 export interface BrandIdentityPanelProps {
@@ -153,6 +153,16 @@ export function BrandIdentityPanel({
 							<ImageIcon className="size-3.5" aria-hidden="true" />
 							<span>Pick</span>
 						</button>
+						{value.logoUrl ? (
+							<button
+								type="button"
+								onClick={() => onChange({ ...value, logoUrl: null })}
+								aria-label="Clear Logo URL"
+								className="inline-flex shrink-0 items-center gap-1 rounded-[10px] border border-brand-coral/35 bg-white px-2.5 text-xs font-medium text-brand-coral hover:bg-brand-coral/10"
+							>
+								<Trash2 className="size-3.5" aria-hidden="true" />
+							</button>
+						) : null}
 					</div>
 				</div>
 
@@ -176,6 +186,16 @@ export function BrandIdentityPanel({
 							<ImageIcon className="size-3.5" aria-hidden="true" />
 							<span>Pick</span>
 						</button>
+						{value.faviconUrl ? (
+							<button
+								type="button"
+								onClick={() => onChange({ ...value, faviconUrl: null })}
+								aria-label="Clear Favicon URL"
+								className="inline-flex shrink-0 items-center gap-1 rounded-[10px] border border-brand-coral/35 bg-white px-2.5 text-xs font-medium text-brand-coral hover:bg-brand-coral/10"
+							>
+								<Trash2 className="size-3.5" aria-hidden="true" />
+							</button>
+						) : null}
 					</div>
 				</div>
 			</div>

@@ -2,12 +2,15 @@
 
 import { Image as ImageIcon, Plus, Trash2 } from "lucide-react";
 import Image from "next/image";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
 	CloudinaryPickerModal,
 	type SelectedCloudinaryAsset,
 } from "@/components/admin/CloudinaryPickerModal";
+import { BrandVideoPlayer } from "@/components/design-system";
 import type { CloudinaryFolder } from "@/lib/cloudinary-folders";
+import { isRenderableMediaUrl, isVideoMediaUrl } from "@/lib/media-url";
+import { cn } from "@/lib/utils";
 
 export const ADMIN_INPUT_CLASS =
 	"h-10 w-full rounded-[10px] border border-ink/15 bg-smoke/60 px-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand-teal focus:bg-white focus:outline-none";
@@ -164,8 +167,48 @@ export function AccentPhraseField({
 	);
 }
 
-function isVideoMediaUrl(url: string): boolean {
-	return /\/video\/upload\/|\.(mp4|webm|mov|m4v)(?:$|\?)/i.test(url);
+/**
+ * Maintains stable React keys for editable array rows so typing in a row's title/name
+ * never remounts inputs or loses focus, while removals keep remaining row identities aligned.
+ */
+export function useStableListKeys(count: number, prefix = "row") {
+	const counterRef = useRef(0);
+	const [keys, setKeys] = useState<string[]>(() =>
+		Array.from({ length: count }, () => {
+			counterRef.current += 1;
+			return `${prefix}-${counterRef.current}`;
+		}),
+	);
+
+	useEffect(() => {
+		setKeys((prev) => {
+			if (prev.length === count) return prev;
+			if (prev.length < count) {
+				const added = Array.from({ length: count - prev.length }, () => {
+					counterRef.current += 1;
+					return `${prefix}-${counterRef.current}`;
+				});
+				return [...prev, ...added];
+			}
+			return prev.slice(0, count);
+		});
+	}, [count, prefix]);
+
+	function getKey(pos: number): string {
+		return keys[pos] ?? `${prefix}-slot-${pos}`;
+	}
+
+	function appendKey() {
+		counterRef.current += 1;
+		const nextKey = `${prefix}-${counterRef.current}`;
+		setKeys((prev) => [...prev, nextKey]);
+	}
+
+	function removeKeyAt(pos: number) {
+		setKeys((prev) => prev.filter((_, idx) => idx !== pos));
+	}
+
+	return { getKey, appendKey, removeKeyAt };
 }
 
 export function MediaUrlField({
@@ -243,18 +286,15 @@ export function MediaUrlField({
 				/>
 			) : null}
 
-			{value && (value.startsWith("/") || value.startsWith("http")) ? (
-				<div className="relative h-28 w-44 overflow-hidden rounded-[12px] border border-ink/10 bg-white">
+			{isRenderableMediaUrl(value) ? (
+				<div
+					className={cn(
+						"relative overflow-hidden rounded-[12px] border border-ink/10 bg-white",
+						isVideoMediaUrl(value) ? "aspect-video w-full max-w-[320px]" : "h-28 w-44",
+					)}
+				>
 					{isVideoMediaUrl(value) ? (
-						<video
-							src={value}
-							muted
-							controls
-							playsInline
-							preload="metadata"
-							aria-label={altValue || label}
-							className="size-full object-cover"
-						/>
+						<BrandVideoPlayer src={value} alt={altValue || label} mode="player" />
 					) : (
 						<Image
 							src={value}
