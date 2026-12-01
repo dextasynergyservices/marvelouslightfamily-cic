@@ -3,7 +3,10 @@
 import { Image as ImageIcon, Plus, Trash2 } from "lucide-react";
 import Image from "next/image";
 import { type ReactNode, useState } from "react";
-import { CloudinaryPickerModal } from "@/components/admin/CloudinaryPickerModal";
+import {
+	CloudinaryPickerModal,
+	type SelectedCloudinaryAsset,
+} from "@/components/admin/CloudinaryPickerModal";
 import type { CloudinaryFolder } from "@/lib/cloudinary-folders";
 
 export const ADMIN_INPUT_CLASS =
@@ -161,6 +164,10 @@ export function AccentPhraseField({
 	);
 }
 
+function isVideoMediaUrl(url: string): boolean {
+	return /\/video\/upload\/|\.(mp4|webm|mov|m4v)(?:$|\?)/i.test(url);
+}
+
 export function MediaUrlField({
 	label,
 	value,
@@ -168,6 +175,7 @@ export function MediaUrlField({
 	defaultFolder = "mlfcic/hero",
 	onChangeUrl,
 	onChangeAlt,
+	onSelectAsset,
 }: {
 	label: string;
 	value: string;
@@ -175,8 +183,22 @@ export function MediaUrlField({
 	defaultFolder?: CloudinaryFolder;
 	onChangeUrl: (url: string) => void;
 	onChangeAlt?: (alt: string) => void;
+	onSelectAsset?: (asset: SelectedCloudinaryAsset) => void;
 }) {
 	const [pickerOpen, setPickerOpen] = useState(false);
+
+	function handleRemoveMedia() {
+		if (onSelectAsset) {
+			onSelectAsset({
+				secureUrl: "",
+				altText: "",
+				publicId: "",
+				resourceType: "image",
+			});
+			return;
+		}
+		onChangeUrl("");
+	}
 
 	return (
 		<div className="space-y-3 rounded-[16px] bg-smoke/60 p-4">
@@ -189,14 +211,27 @@ export function MediaUrlField({
 						placeholder="/images/... or https://res.cloudinary.com/..."
 					/>
 				</div>
-				<button
-					type="button"
-					onClick={() => setPickerOpen(true)}
-					className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-ink px-4 text-xs font-medium text-white hover:bg-brand-teal"
-				>
-					<ImageIcon className="size-3.5" aria-hidden="true" />
-					Choose Media
-				</button>
+				<div className="flex shrink-0 items-center gap-2">
+					<button
+						type="button"
+						onClick={() => setPickerOpen(true)}
+						className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-ink px-4 text-xs font-medium text-white hover:bg-brand-teal"
+					>
+						<ImageIcon className="size-3.5" aria-hidden="true" />
+						Choose Media
+					</button>
+					{value.trim().length > 0 ? (
+						<button
+							type="button"
+							onClick={handleRemoveMedia}
+							aria-label={`Remove ${label}`}
+							className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[10px] border border-brand-coral/35 bg-white px-3 text-xs font-medium text-brand-coral hover:bg-brand-coral/10"
+						>
+							<Trash2 className="size-3.5" aria-hidden="true" />
+							Remove
+						</button>
+					) : null}
+				</div>
 			</div>
 
 			{onChangeAlt !== undefined ? (
@@ -210,14 +245,26 @@ export function MediaUrlField({
 
 			{value && (value.startsWith("/") || value.startsWith("http")) ? (
 				<div className="relative h-28 w-44 overflow-hidden rounded-[12px] border border-ink/10 bg-white">
-					<Image
-						src={value}
-						alt={altValue || label}
-						fill
-						sizes="176px"
-						className="object-cover"
-						unoptimized={value.startsWith("http")}
-					/>
+					{isVideoMediaUrl(value) ? (
+						<video
+							src={value}
+							muted
+							controls
+							playsInline
+							preload="metadata"
+							aria-label={altValue || label}
+							className="size-full object-cover"
+						/>
+					) : (
+						<Image
+							src={value}
+							alt={altValue || label}
+							fill
+							sizes="176px"
+							className="object-cover"
+							unoptimized={value.startsWith("http")}
+						/>
+					)}
 				</div>
 			) : null}
 
@@ -226,11 +273,20 @@ export function MediaUrlField({
 				defaultFolder={defaultFolder}
 				onClose={() => setPickerOpen(false)}
 				onSelect={(asset) => {
-					onChangeUrl(asset.secureUrl);
-					if (onChangeAlt && asset.altText) {
-						onChangeAlt(asset.altText);
+					if (onSelectAsset) {
+						onSelectAsset(asset);
+					} else {
+						onChangeUrl(asset.secureUrl);
+						if (onChangeAlt && asset.altText) {
+							onChangeAlt(asset.altText);
+						}
 					}
 					setPickerOpen(false);
+				}}
+				onDeletedAsset={(deletedUrl) => {
+					if (value === deletedUrl) {
+						handleRemoveMedia();
+					}
 				}}
 			/>
 		</div>

@@ -6,8 +6,8 @@ const ctaLinkSchema = z.object({
 });
 
 const mediaItemSchema = z.object({
-	url: z.string().min(1),
-	alt: z.string().min(1),
+	url: z.string().default(""),
+	alt: z.string().default(""),
 	kind: z.enum(["image", "video"]).default("image"),
 });
 
@@ -212,8 +212,8 @@ export const aboutHeroSchema = z.object({
 	accentPhrase: z.string().optional(),
 	subtitle: z.string().min(1),
 	primaryCta: ctaLinkSchema,
-	imageUrl: z.string().min(1),
-	imageAlt: z.string().min(1),
+	imageUrl: z.string().default(""),
+	imageAlt: z.string().default(""),
 });
 
 export const founderStorySchema = z.object({
@@ -227,8 +227,8 @@ export const founderStorySchema = z.object({
 	),
 	founderName: z.string().min(1),
 	founderRole: z.string().min(1),
-	portraitUrl: z.string().min(1),
-	portraitAlt: z.string().min(1),
+	portraitUrl: z.string().default(""),
+	portraitAlt: z.string().default(""),
 	credentialsLabel: z.string().min(1),
 	credentials: z.array(z.string().min(1)),
 });

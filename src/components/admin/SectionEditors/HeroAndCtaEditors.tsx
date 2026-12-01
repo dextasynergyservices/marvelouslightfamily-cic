@@ -77,14 +77,64 @@ export function HeroExpandingEditor({
 				</div>
 			</div>
 
-			<MediaUrlField
-				label="Hero Showcase Media URL"
-				value={data.media.url}
-				altValue={data.media.alt}
-				defaultFolder="mlfcic/hero"
-				onChangeUrl={(url) => onChange({ ...data, media: { ...data.media, url } })}
-				onChangeAlt={(alt) => onChange({ ...data, media: { ...data.media, alt } })}
-			/>
+			<div className="space-y-3 rounded-[16px] bg-smoke/60 p-4">
+				<label className="block space-y-1.5">
+					<span className="block text-xs font-semibold tracking-wide text-ink/80 uppercase">
+						Hero Media Format
+					</span>
+					<select
+						value={data.media.kind}
+						onChange={(e) =>
+							onChange({
+								...data,
+								media: {
+									...data.media,
+									kind: e.target.value === "image" ? "image" : "video",
+								},
+							})
+						}
+						className={ADMIN_INPUT_CLASS}
+					>
+						<option value="video">Looping Background Video</option>
+						<option value="image">Hero Image</option>
+					</select>
+				</label>
+
+				<MediaUrlField
+					label="Hero Showcase Media URL"
+					value={data.media.url}
+					altValue={data.media.alt}
+					defaultFolder="mlfcic/hero"
+					onChangeUrl={(url) => {
+						const inferredKind = /\/video\/upload\/|\.(mp4|webm|mov|m4v)(?:$|\?)/i.test(url)
+							? "video"
+							: /\.(png|jpe?g|webp|gif|avif)(?:$|\?)|\/image\/upload\//i.test(url)
+								? "image"
+								: data.media.kind;
+						onChange({
+							...data,
+							media: { ...data.media, url, kind: inferredKind },
+						});
+					}}
+					onChangeAlt={(alt) => onChange({ ...data, media: { ...data.media, alt } })}
+					onSelectAsset={(asset) => {
+						const nextKind =
+							asset.secureUrl.length === 0
+								? data.media.kind
+								: asset.resourceType === "video"
+									? "video"
+									: "image";
+						onChange({
+							...data,
+							media: {
+								url: asset.secureUrl,
+								alt: asset.secureUrl ? asset.altText || data.media.alt : data.media.alt,
+								kind: nextKind,
+							},
+						});
+					}}
+				/>
+			</div>
 
 			<div className="space-y-3 rounded-[16px] bg-smoke/60 p-4">
 				<div className="flex items-center justify-between gap-2">
@@ -215,6 +265,13 @@ export function AboutHeroEditor({
 				defaultFolder="mlfcic/hero"
 				onChangeUrl={(imageUrl) => onChange({ ...data, imageUrl })}
 				onChangeAlt={(imageAlt) => onChange({ ...data, imageAlt })}
+				onSelectAsset={(asset) =>
+					onChange({
+						...data,
+						imageUrl: asset.secureUrl,
+						imageAlt: asset.secureUrl ? asset.altText || data.imageAlt : data.imageAlt,
+					})
+				}
 			/>
 		</div>
 	);
