@@ -4,14 +4,23 @@ import { Download, Loader2, Search, Trash2, UploadCloud, X } from "lucide-react"
 import Image from "next/image";
 import { type ChangeEvent, useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import { AdminConfirmDialog } from "@/components/admin/AdminConfirmDialog";
 import type { MediaAsset } from "@/db/schema/cms";
 import { ALLOWED_CLOUDINARY_FOLDERS, type CloudinaryFolder } from "@/lib/cloudinary-folders";
+
+export interface SelectedCloudinaryAsset {
+	secureUrl: string;
+	altText: string;
+	publicId: string;
+	resourceType: "image" | "video" | "raw";
+}
 
 export interface CloudinaryPickerModalProps {
 	open: boolean;
 	defaultFolder?: CloudinaryFolder;
 	onClose: () => void;
-	onSelect: (asset: { secureUrl: string; altText: string; publicId: string }) => void;
+	onSelect: (asset: SelectedCloudinaryAsset) => void;
+	onDeletedAsset?: (secureUrl: string) => void;
 }
 
 /**
@@ -23,11 +32,13 @@ export function CloudinaryPickerModal({
 	defaultFolder = "mlfcic/hero",
 	onClose,
 	onSelect,
+	onDeletedAsset,
 }: CloudinaryPickerModalProps) {
 	const [assets, setAssets] = useState<MediaAsset[]>([]);
 	const [loading, setLoading] = useState(false);
 	const [folderFilter, setFolderFilter] = useState<string>("all");
 	const [search, setSearch] = useState("");
+	const [confirmDeleteItem, setConfirmDeleteItem] = useState<MediaAsset | null>(null);
 
 	const [uploadFolder, setUploadFolder] = useState<CloudinaryFolder>(defaultFolder);
 	const [altText, setAltText] = useState("");
@@ -159,6 +170,7 @@ export function CloudinaryPickerModal({
 				secureUrl: savedJson.asset.secureUrl,
 				altText: savedJson.asset.altText,
 				publicId: savedJson.asset.publicId,
+				resourceType: savedJson.asset.resourceType,
 			});
 			onClose();
 		} catch (error) {
@@ -169,16 +181,17 @@ export function CloudinaryPickerModal({
 		}
 	}
 
-	async function handleDelete(id: string) {
+	async function handleDelete(item: MediaAsset) {
 		try {
-			const res = await fetch(`/api/admin/media?id=${encodeURIComponent(id)}`, {
+			const res = await fetch(`/api/admin/media?id=${encodeURIComponent(item.id)}`, {
 				method: "DELETE",
 			});
 			if (!res.ok) {
 				throw new Error("Delete failed");
 			}
 			toast.success("Media deleted.");
-			setAssets((prev) => prev.filter((item) => item.id !== id));
+			setAssets((prev) => prev.filter((asset) => asset.id !== item.id));
+			onDeletedAsset?.(item.secureUrl);
 		} catch {
 			toast.error("Unable to delete media asset.");
 		}
@@ -271,7 +284,7 @@ export function CloudinaryPickerModal({
 							{uploading ? (
 								<>
 									<Loader2 className="size-4 animate-spin" aria-hidden="true" />
-									<span>Uploading to Cloudinary...</span>
+									<span>Uploading...</span>
 								</>
 							) : (
 								<>
@@ -330,11 +343,13 @@ export function CloudinaryPickerModal({
 								>
 									<button
 										type="button"
+										aria-label={`Select ${item.altText}`}
 										onClick={() => {
 											onSelect({
 												secureUrl: item.secureUrl,
 												altText: item.altText,
 												publicId: item.publicId,
+												resourceType: item.resourceType,
 											});
 											onClose();
 										}}
@@ -347,6 +362,14 @@ export function CloudinaryPickerModal({
 												fill
 												sizes="220px"
 												className="object-cover transition-transform group-hover:scale-105"
+											/>
+										) : item.resourceType === "video" ? (
+											<video
+												src={item.secureUrl}
+												muted
+												playsInline
+												preload="metadata"
+												className="size-full object-cover"
 											/>
 										) : (
 											<div className="flex size-full flex-col items-center justify-center gap-1 p-3 text-xs text-brand-navy">
@@ -363,8 +386,9 @@ export function CloudinaryPickerModal({
 										</div>
 										<button
 											type="button"
-											onClick={() => handleDelete(item.id)}
+											onClick={() => setConfirmDeleteItem(item)}
 											aria-label={`Delete ${item.altText}`}
+											title="Delete media asset"
 											className="rounded-full p-1.5 text-ink/45 hover:bg-brand-magenta/10 hover:text-brand-magenta"
 										>
 											<Trash2 className="size-3.5" aria-hidden="true" />
@@ -376,6 +400,21 @@ export function CloudinaryPickerModal({
 					)}
 				</div>
 			</div>
+
+			<AdminConfirmDialog
+				open={confirmDeleteItem !== null}
+				title="Delete media asset?"
+				description={`This permanently removes "${confirmDeleteItem?.altText ?? "this asset"}" from Cloudinary and your Media Library.`}
+				confirmLabel="Delete Asset"
+				onCancel={() => setConfirmDeleteItem(null)}
+				onConfirm={() => {
+					const target = confirmDeleteItem;
+					setConfirmDeleteItem(null);
+					if (target) {
+						void handleDelete(target);
+					}
+				}}
+			/>
 		</div>
 	);
 }

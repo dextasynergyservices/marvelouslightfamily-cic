@@ -96,15 +96,20 @@ export function AboutHeroSection({ data }: { data: AboutHeroContent }) {
 					ref={imageRef}
 					className="relative mx-auto mt-10 aspect-[16/10] w-full max-w-[1040px] overflow-hidden rounded-[20px] bg-white/60 shadow-2xs sm:mt-14 sm:aspect-[16/9] sm:rounded-[24px]"
 				>
-					<Image
-						src={data.imageUrl}
-						alt={data.imageAlt}
-						fill
-						preload
-						loading="eager"
-						sizes="(max-width: 768px) 100vw, 1040px"
-						className="object-cover object-center grayscale contrast-[1.04]"
-					/>
+					{data.imageUrl &&
+					(data.imageUrl.startsWith("https://") || data.imageUrl.startsWith("/")) ? (
+						<Image
+							src={data.imageUrl}
+							alt={data.imageAlt || data.headline}
+							fill
+							preload
+							loading="eager"
+							sizes="(max-width: 768px) 100vw, 1040px"
+							className="object-cover object-center grayscale contrast-[1.04]"
+						/>
+					) : (
+						<div className="size-full bg-gradient-to-br from-[#F4FBFD] via-[#E2F5F8] to-[#BDE9F0]" />
+					)}
 				</div>
 			</div>
 		</section>
