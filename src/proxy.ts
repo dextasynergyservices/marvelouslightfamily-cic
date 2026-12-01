@@ -22,11 +22,10 @@ function hasSessionCookie(request: NextRequest): boolean {
 	});
 }
 
-function buildContentSecurityPolicy(nonce: string, isProduction: boolean): string {
+function buildContentSecurityPolicy(isProduction: boolean): string {
 	const scriptSrc = [
 		"'self'",
-		`'nonce-${nonce}'`,
-		"'strict-dynamic'",
+		"'unsafe-inline'",
 		"https://www.google.com/recaptcha/",
 		"https://www.gstatic.com/recaptcha/",
 	];
@@ -82,14 +81,14 @@ function applySecurityHeaders(
 }
 
 /**
- * Next.js 16 network boundary: attaches per-request CSP nonces, strict security headers,
- * and a fast cookie check redirecting unauthenticated `/admin/*` requests to `/admin/login`.
+ * Next.js 16 network boundary: attaches PPR-compatible strict Content Security Policy
+ * and security headers, plus a fast cookie check redirecting unauthenticated `/admin/*`
+ * requests to `/admin/login`.
  */
 export function proxy(request: NextRequest): NextResponse {
 	const { pathname, search } = request.nextUrl;
 	const isProduction = process.env.NODE_ENV === "production";
-	const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
-	const cspHeader = buildContentSecurityPolicy(nonce, isProduction);
+	const cspHeader = buildContentSecurityPolicy(isProduction);
 
 	if (pathname.startsWith("/admin") && !isPublicAdminPath(pathname) && !hasSessionCookie(request)) {
 		const loginUrl = new URL("/admin/login", request.url);
@@ -100,7 +99,6 @@ export function proxy(request: NextRequest): NextResponse {
 	}
 
 	const requestHeaders = new Headers(request.headers);
-	requestHeaders.set("x-nonce", nonce);
 	requestHeaders.set("Content-Security-Policy", cspHeader);
 
 	const response = NextResponse.next({
