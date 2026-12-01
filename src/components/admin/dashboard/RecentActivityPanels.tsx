@@ -64,7 +64,7 @@ export function RecentActivityPanels({
 									<span className="inline-block rounded-full bg-brand-ice px-2.5 py-0.5 text-[11px] font-semibold text-brand-teal-dark capitalize">
 										{reg.status}
 									</span>
-									<p className="mt-1 text-[11px] text-ink/50">
+									<p className="mt-1 text-[11px] text-ink/50" suppressHydrationWarning>
 										{TIME_FORMATTER.format(new Date(reg.submittedAt))}
 									</p>
 								</div>
@@ -97,7 +97,7 @@ export function RecentActivityPanels({
 											{log.actorEmail} &bull; {formatAuditEntityType(log.entityType)}
 										</p>
 									</div>
-									<span className="shrink-0 text-ink/45">
+									<span className="shrink-0 text-ink/45" suppressHydrationWarning>
 										{TIME_FORMATTER.format(new Date(log.createdAt))}
 									</span>
 								</div>
