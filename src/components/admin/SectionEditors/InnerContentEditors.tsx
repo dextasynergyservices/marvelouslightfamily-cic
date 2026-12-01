@@ -9,6 +9,7 @@ import {
 	StringListEditor,
 	TextAreaInput,
 	TextInput,
+	useStableListKeys,
 } from "./EditorPrimitives";
 import { RichTextEditor } from "./RichTextEditor";
 
@@ -28,6 +29,8 @@ export function BentoGridEditor({
 	data: BentoGridData;
 	onChange: (next: BentoGridData) => void;
 }) {
+	const cardKeys = useStableListKeys(data.cards.length, "bento-card");
+
 	return (
 		<div className="space-y-5">
 			<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -53,15 +56,16 @@ export function BentoGridEditor({
 				</p>
 				<button
 					type="button"
-					onClick={() =>
+					onClick={() => {
+						cardKeys.appendKey();
 						onChange({
 							...data,
 							cards: [
 								...data.cards,
 								{ title: "New Card", description: "Card details for families." },
 							],
-						})
-					}
+						});
+					}}
 					className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 				>
 					<Plus className="size-3.5" aria-hidden="true" />
@@ -71,7 +75,7 @@ export function BentoGridEditor({
 
 			{data.cards.map((card, idx) => (
 				<div
-					key={`${card.title}-${card.badge ?? "card"}`}
+					key={cardKeys.getKey(idx)}
 					className="space-y-3 rounded-[16px] border border-ink/10 bg-smoke/50 p-4"
 				>
 					<div className="flex items-center justify-between">
@@ -79,7 +83,10 @@ export function BentoGridEditor({
 						<button
 							type="button"
 							disabled={data.cards.length <= 1}
-							onClick={() => onChange({ ...data, cards: data.cards.filter((_, i) => i !== idx) })}
+							onClick={() => {
+								cardKeys.removeKeyAt(idx);
+								onChange({ ...data, cards: data.cards.filter((_, i) => i !== idx) });
+							}}
 							className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-brand-coral disabled:opacity-30"
 						>
 							<Trash2 className="size-3.5" aria-hidden="true" />
@@ -147,6 +154,8 @@ export function TeamGridEditor({
 	data: TeamGridData;
 	onChange: (next: TeamGridData) => void;
 }) {
+	const memberKeys = useStableListKeys(data.members.length, "member");
+
 	return (
 		<div className="space-y-5">
 			<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -173,15 +182,16 @@ export function TeamGridEditor({
 				</p>
 				<button
 					type="button"
-					onClick={() =>
+					onClick={() => {
+						memberKeys.appendKey();
 						onChange({
 							...data,
 							members: [
 								...data.members,
 								{ name: "Team Member", role: "Facilitator", bio: "Supporting families." },
 							],
-						})
-					}
+						});
+					}}
 					className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 				>
 					<Plus className="size-3.5" aria-hidden="true" />
@@ -191,7 +201,7 @@ export function TeamGridEditor({
 
 			{data.members.map((member, idx) => (
 				<div
-					key={`${member.name}-${member.role}`}
+					key={memberKeys.getKey(idx)}
 					className="space-y-3 rounded-[16px] border border-ink/10 bg-smoke/50 p-4"
 				>
 					<div className="flex items-center justify-between">
@@ -199,9 +209,10 @@ export function TeamGridEditor({
 						<button
 							type="button"
 							disabled={data.members.length <= 1}
-							onClick={() =>
-								onChange({ ...data, members: data.members.filter((_, i) => i !== idx) })
-							}
+							onClick={() => {
+								memberKeys.removeKeyAt(idx);
+								onChange({ ...data, members: data.members.filter((_, i) => i !== idx) });
+							}}
 							className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-brand-coral disabled:opacity-30"
 						>
 							<Trash2 className="size-3.5" aria-hidden="true" />
@@ -350,6 +361,8 @@ export function PartnersStripEditor({
 	data: PartnersStripData;
 	onChange: (next: PartnersStripData) => void;
 }) {
+	const partnerKeys = useStableListKeys(data.partners.length, "strip-partner");
+
 	return (
 		<div className="space-y-5">
 			<TextInput
@@ -369,12 +382,13 @@ export function PartnersStripEditor({
 				</p>
 				<button
 					type="button"
-					onClick={() =>
+					onClick={() => {
+						partnerKeys.appendKey();
 						onChange({
 							...data,
 							partners: [...data.partners, { name: "Community Partner", role: "Supporter" }],
-						})
-					}
+						});
+					}}
 					className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 				>
 					<Plus className="size-3.5" aria-hidden="true" />
@@ -384,7 +398,7 @@ export function PartnersStripEditor({
 
 			{data.partners.map((partner, idx) => (
 				<div
-					key={`${partner.name}-${partner.role}`}
+					key={partnerKeys.getKey(idx)}
 					className="grid grid-cols-1 gap-3 rounded-[14px] border border-ink/10 bg-smoke/50 p-3.5 sm:grid-cols-12 sm:items-end"
 				>
 					<div className="sm:col-span-6">
@@ -415,9 +429,10 @@ export function PartnersStripEditor({
 						<button
 							type="button"
 							disabled={data.partners.length <= 1}
-							onClick={() =>
-								onChange({ ...data, partners: data.partners.filter((_, i) => i !== idx) })
-							}
+							onClick={() => {
+								partnerKeys.removeKeyAt(idx);
+								onChange({ ...data, partners: data.partners.filter((_, i) => i !== idx) });
+							}}
 							className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-ink/10 text-ink-muted hover:text-brand-coral disabled:opacity-30"
 						>
 							<Trash2 className="size-4" aria-hidden="true" />
@@ -436,6 +451,8 @@ export function FounderStoryEditor({
 	data: FounderStoryData;
 	onChange: (next: FounderStoryData) => void;
 }) {
+	const storyKeys = useStableListKeys(data.storyBlocks.length, "story-chapter");
+
 	return (
 		<div className="space-y-5">
 			<TextInput
@@ -488,15 +505,16 @@ export function FounderStoryEditor({
 					</p>
 					<button
 						type="button"
-						onClick={() =>
+						onClick={() => {
+							storyKeys.appendKey();
 							onChange({
 								...data,
 								storyBlocks: [
 									...data.storyBlocks,
 									{ heading: "New Chapter", paragraphs: ["Tell families about our mission."] },
 								],
-							})
-						}
+							});
+						}}
 						className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 					>
 						<Plus className="size-3.5" aria-hidden="true" />
@@ -505,7 +523,7 @@ export function FounderStoryEditor({
 				</div>
 				{data.storyBlocks.map((block, idx) => (
 					<div
-						key={`${block.heading}-${block.paragraphs[0]?.slice(0, 12) ?? "ch"}`}
+						key={storyKeys.getKey(idx)}
 						className="space-y-3 rounded-[16px] border border-ink/10 bg-smoke/50 p-4"
 					>
 						<div className="flex items-center justify-between">
@@ -513,12 +531,13 @@ export function FounderStoryEditor({
 							<button
 								type="button"
 								disabled={data.storyBlocks.length <= 1}
-								onClick={() =>
+								onClick={() => {
+									storyKeys.removeKeyAt(idx);
 									onChange({
 										...data,
 										storyBlocks: data.storyBlocks.filter((_, i) => i !== idx),
-									})
-								}
+									});
+								}}
 								className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-brand-coral disabled:opacity-30"
 							>
 								<Trash2 className="size-3.5" aria-hidden="true" />
@@ -562,6 +581,8 @@ export function FaqSplitEditor({
 	data: FaqSplitData;
 	onChange: (next: FaqSplitData) => void;
 }) {
+	const faqKeys = useStableListKeys(data.items.length, "faq");
+
 	return (
 		<div className="space-y-5">
 			<TextInput
@@ -575,15 +596,16 @@ export function FaqSplitEditor({
 				</p>
 				<button
 					type="button"
-					onClick={() =>
+					onClick={() => {
+						faqKeys.appendKey();
 						onChange({
 							...data,
 							items: [
 								...data.items,
 								{ question: "New question?", answer: "Clear answer for families." },
 							],
-						})
-					}
+						});
+					}}
 					className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 				>
 					<Plus className="size-3.5" aria-hidden="true" />
@@ -593,7 +615,7 @@ export function FaqSplitEditor({
 
 			{data.items.map((item, idx) => (
 				<div
-					key={`${item.question.slice(0, 20)}-${item.answer.slice(0, 12)}`}
+					key={faqKeys.getKey(idx)}
 					className="space-y-3 rounded-[16px] border border-ink/10 bg-smoke/50 p-4"
 				>
 					<div className="flex items-center justify-between">
@@ -601,7 +623,10 @@ export function FaqSplitEditor({
 						<button
 							type="button"
 							disabled={data.items.length <= 1}
-							onClick={() => onChange({ ...data, items: data.items.filter((_, i) => i !== idx) })}
+							onClick={() => {
+								faqKeys.removeKeyAt(idx);
+								onChange({ ...data, items: data.items.filter((_, i) => i !== idx) });
+							}}
 							className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-brand-coral disabled:opacity-30"
 						>
 							<Trash2 className="size-3.5" aria-hidden="true" />

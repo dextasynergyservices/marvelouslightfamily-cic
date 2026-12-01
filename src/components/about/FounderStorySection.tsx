@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { z } from "zod";
-import { FramedSection } from "@/components/design-system";
+import { FramedSection, SmartMedia } from "@/components/design-system";
+import { isRenderableMediaUrl, isVideoMediaUrl } from "@/lib/media-url";
 import type { founderStorySchema } from "@/lib/validators/sections";
 import { AboutReveal } from "./AboutReveal";
 
@@ -51,14 +51,18 @@ export function FounderStorySection({ data }: { data: FounderStoryContent }) {
 						className="flex flex-col justify-between rounded-[24px] bg-white p-5 sm:p-6 lg:col-span-5"
 					>
 						<div className="relative aspect-[1/1.05] w-full overflow-hidden rounded-[18px] bg-smoke">
-							{data.portraitUrl &&
-							(data.portraitUrl.startsWith("https://") || data.portraitUrl.startsWith("/")) ? (
-								<Image
+							{isRenderableMediaUrl(data.portraitUrl) ? (
+								<SmartMedia
 									src={data.portraitUrl}
 									alt={data.portraitAlt || data.founderName}
+									videoMode="ambient"
 									fill
 									sizes="(max-width: 1024px) 100vw, 480px"
-									className="object-cover object-top grayscale contrast-[1.05]"
+									className={
+										isVideoMediaUrl(data.portraitUrl)
+											? "object-cover object-top"
+											: "object-cover object-top grayscale contrast-[1.05]"
+									}
 								/>
 							) : (
 								<div className="size-full bg-gradient-to-br from-[#F4FBFD] via-[#E2F5F8] to-[#BDE9F0]" />

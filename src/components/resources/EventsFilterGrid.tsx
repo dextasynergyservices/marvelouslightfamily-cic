@@ -2,9 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Calendar, MapPin, Users } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { SmartMedia } from "@/components/design-system";
+import { isRenderableMediaUrl } from "@/lib/media-url";
 import type { ResolvedEventItem } from "@/lib/queries/resources";
 import { cn } from "@/lib/utils";
 import { LoadMoreBar } from "./LoadMoreBar";
@@ -113,10 +114,7 @@ export function EventsFilterGrid({ initialEvents }: { initialEvents: ResolvedEve
 								const startDate = new Date(event.startAt);
 								const endDate = new Date(event.endAt);
 								const isFull = event.remainingSpots !== null && event.remainingSpots <= 0;
-								const hasImage =
-									Boolean(event.coverImageUrl) &&
-									(event.coverImageUrl?.startsWith("https://") ||
-										event.coverImageUrl?.startsWith("/"));
+								const hasImage = isRenderableMediaUrl(event.coverImageUrl);
 
 								return (
 									<Link
@@ -128,9 +126,10 @@ export function EventsFilterGrid({ initialEvents }: { initialEvents: ResolvedEve
 										<div>
 											<div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#F4FBFD] via-[#E2F5F8] to-[#BDE9F0]">
 												{hasImage && event.coverImageUrl ? (
-													<Image
+													<SmartMedia
 														src={event.coverImageUrl}
 														alt={event.coverImageAlt ?? event.title}
+														videoMode="card"
 														fill
 														preload={index === 0}
 														loading={index < 3 ? "eager" : undefined}

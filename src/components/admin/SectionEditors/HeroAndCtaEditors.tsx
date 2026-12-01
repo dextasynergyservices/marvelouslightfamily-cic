@@ -9,6 +9,7 @@ import {
 	MediaUrlField,
 	TextAreaInput,
 	TextInput,
+	useStableListKeys,
 } from "./EditorPrimitives";
 
 type HeroExpandingData = Extract<PageSectionContent, { sectionType: "hero_expanding" }>;
@@ -24,6 +25,8 @@ export function HeroExpandingEditor({
 	data: HeroExpandingData;
 	onChange: (next: HeroExpandingData) => void;
 }) {
+	const partnerKeys = useStableListKeys(data.trustPartners.length, "hero-partner");
+
 	return (
 		<div className="space-y-5">
 			<TextAreaInput
@@ -143,12 +146,13 @@ export function HeroExpandingEditor({
 					</p>
 					<button
 						type="button"
-						onClick={() =>
+						onClick={() => {
+							partnerKeys.appendKey();
 							onChange({
 								...data,
 								trustPartners: [...data.trustPartners, { name: "New Partner", badgeText: "" }],
-							})
-						}
+							});
+						}}
 						className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 					>
 						<Plus className="size-3.5" aria-hidden="true" />
@@ -163,7 +167,7 @@ export function HeroExpandingEditor({
 				<div className="space-y-3">
 					{data.trustPartners.map((partner, idx) => (
 						<div
-							key={`${partner.name}-${idx === 0 ? "first" : (partner.badgeText ?? "partner")}`}
+							key={partnerKeys.getKey(idx)}
 							className="space-y-3 rounded-[14px] border border-ink/10 bg-white p-3.5"
 						>
 							<div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -196,12 +200,13 @@ export function HeroExpandingEditor({
 								<button
 									type="button"
 									disabled={data.trustPartners.length <= 1}
-									onClick={() =>
+									onClick={() => {
+										partnerKeys.removeKeyAt(idx);
 										onChange({
 											...data,
 											trustPartners: data.trustPartners.filter((_, i) => i !== idx),
-										})
-									}
+										});
+									}}
 									aria-label="Remove partner"
 									className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-ink/10 text-ink-muted hover:text-brand-coral disabled:opacity-30"
 								>

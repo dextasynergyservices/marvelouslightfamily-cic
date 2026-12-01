@@ -1,10 +1,11 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { z } from "zod";
+import { SmartMedia } from "@/components/design-system";
 import { useCalmMode } from "@/components/providers/CalmModeProvider";
+import { isRenderableMediaUrl } from "@/lib/media-url";
 import { cn } from "@/lib/utils";
 import type { featuredDeckSchema } from "@/lib/validators/sections";
 
@@ -35,7 +36,7 @@ export function FeaturedDeckSection({ data }: { data: FeaturedDeckContent }) {
 
 			<div>
 				{data.cards.map((card, index) => {
-					const hasRemoteImage = card.imageUrl?.startsWith("https://");
+					const hasRemoteImage = isRenderableMediaUrl(card.imageUrl);
 					return (
 						<div
 							key={`${card.title}-${card.href}`}
@@ -54,9 +55,10 @@ export function FeaturedDeckSection({ data }: { data: FeaturedDeckContent }) {
 								)}
 							>
 								{hasRemoteImage && card.imageUrl ? (
-									<Image
+									<SmartMedia
 										src={card.imageUrl}
 										alt={card.title}
+										videoMode="card"
 										fill
 										sizes="100vw"
 										className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"

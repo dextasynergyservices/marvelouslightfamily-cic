@@ -7,8 +7,9 @@ import { Compass, HeartHandshake, ShieldCheck, TrendingUp, Users } from "lucide-
 import Image from "next/image";
 import { useRef } from "react";
 import type { z } from "zod";
-import { AccentHeadline, PillButton } from "@/components/design-system";
+import { AccentHeadline, PillButton, SmartMedia } from "@/components/design-system";
 import { useCalmMode } from "@/components/providers/CalmModeProvider";
+import { isRenderableMediaUrl, isVideoMediaUrl } from "@/lib/media-url";
 import { cn } from "@/lib/utils";
 import type { heroExpandingSchema } from "@/lib/validators/sections";
 
@@ -168,7 +169,10 @@ export function HeroExpandingSection({ data }: HeroExpandingSectionProps) {
 				<div
 					ref={mediaWrapRef}
 					data-cursor-label="Explore ↗"
-					className="pointer-events-none absolute top-0 left-0 z-0 hidden overflow-hidden rounded-[20px] opacity-0 shadow-[0_24px_60px_rgba(0,40,112,0.2)] lg:pointer-events-auto lg:block"
+					className={cn(
+						"pointer-events-none absolute top-0 left-0 z-0 hidden overflow-hidden rounded-[20px] opacity-0 shadow-[0_24px_60px_rgba(0,40,112,0.2)]",
+						!effectiveCalmMode && "lg:pointer-events-auto lg:block",
+					)}
 				>
 					<HeroMediaSurface media={hero.media} />
 					<div
@@ -191,8 +195,8 @@ export function HeroExpandingSection({ data }: HeroExpandingSectionProps) {
 				</div>
 
 				{/* Tier 2: Desktop 3-Column Split / Mobile Stacked Layout */}
-				<div className="relative z-10 mx-auto my-6 grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 lg:my-4 lg:grid-cols-12 lg:gap-8">
-					<div className="hidden flex-col items-start text-left lg:col-span-3 lg:flex">
+				<div className="pointer-events-none relative z-10 mx-auto my-6 grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 lg:my-4 lg:grid-cols-12 lg:gap-8">
+					<div className="pointer-events-auto hidden flex-col items-start text-left lg:col-span-3 lg:flex">
 						<TrendingUp className="mb-3 size-5 text-brand-teal" aria-hidden="true" />
 						<p
 							data-hero-ink=""
@@ -212,13 +216,20 @@ export function HeroExpandingSection({ data }: HeroExpandingSectionProps) {
 						<div
 							ref={placeholderRef}
 							data-cursor-label="Explore ↗"
-							className="relative mx-auto aspect-[16/10] w-full max-w-[580px] overflow-hidden rounded-[20px] shadow-[0_20px_50px_rgba(0,40,112,0.18)] lg:aspect-[16/9]"
+							className={cn(
+								"relative mx-auto aspect-[16/10] w-full max-w-[580px] overflow-hidden rounded-[20px] shadow-[0_20px_50px_rgba(0,40,112,0.18)] lg:aspect-[16/9]",
+								effectiveCalmMode
+									? "pointer-events-auto"
+									: "pointer-events-auto lg:pointer-events-none",
+							)}
 						>
-							<HeroMediaSurface media={hero.media} />
+							<div className={cn("size-full", !effectiveCalmMode && "lg:hidden")}>
+								<HeroMediaSurface media={hero.media} />
+							</div>
 						</div>
 					</div>
 
-					<div className="order-2 flex flex-col items-center text-center lg:order-none lg:col-span-3 lg:items-start lg:text-left">
+					<div className="pointer-events-auto order-2 flex flex-col items-center text-center lg:order-none lg:col-span-3 lg:items-start lg:text-left">
 						<p
 							data-hero-muted=""
 							className="max-w-[290px] text-[15px] leading-relaxed text-ink-muted sm:text-base lg:max-w-[240px]"
@@ -285,30 +296,16 @@ export function HeroExpandingSection({ data }: HeroExpandingSectionProps) {
 }
 
 function HeroMediaSurface({ media }: { media: HeroExpandingContent["media"] }) {
-	const hasRemoteUrl = media.url.startsWith("https://") || media.url.startsWith("/");
-	const looksLikeVideo = /\/video\/upload\/|\.(mp4|webm|mov|m4v)(?:$|\?)/i.test(media.url);
-	const looksLikeImage = /\.(png|jpe?g|webp|gif|avif)(?:$|\?)|\/image\/upload\//i.test(media.url);
-	const resolvedKind = looksLikeVideo ? "video" : looksLikeImage ? "image" : media.kind;
+	const hasRemoteUrl = isRenderableMediaUrl(media.url);
+	const resolvedKind = isVideoMediaUrl(media.url, media.kind) ? "video" : "image";
 
-	if (hasRemoteUrl && resolvedKind === "video") {
+	if (hasRemoteUrl) {
 		return (
-			<video
-				src={media.url}
-				autoPlay
-				muted
-				loop
-				playsInline
-				aria-label={media.alt}
-				className="size-full object-cover"
-			/>
-		);
-	}
-
-	if (hasRemoteUrl && resolvedKind === "image") {
-		return (
-			<Image
+			<SmartMedia
 				src={media.url}
 				alt={media.alt}
+				kind={resolvedKind}
+				videoMode="ambient"
 				fill
 				preload
 				loading="eager"

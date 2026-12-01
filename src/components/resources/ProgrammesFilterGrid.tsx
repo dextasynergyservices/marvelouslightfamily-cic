@@ -2,9 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, CalendarDays, Image as ImageIcon, MapPin, Users } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { SmartMedia } from "@/components/design-system";
+import { isRenderableMediaUrl } from "@/lib/media-url";
 import type { ResolvedProgrammeItem } from "@/lib/queries/resources";
 import { cn } from "@/lib/utils";
 import { LoadMoreBar } from "./LoadMoreBar";
@@ -44,10 +45,7 @@ export function ProgrammesFilterGrid({
 			<div className="mx-auto max-w-[1200px] space-y-6">
 				{visibleProgrammes.map((programme, index) => {
 					const isFull = programme.remainingSpots !== null && programme.remainingSpots <= 0;
-					const hasImage =
-						Boolean(programme.coverImageUrl) &&
-						(programme.coverImageUrl?.startsWith("https://") ||
-							programme.coverImageUrl?.startsWith("/"));
+					const hasImage = isRenderableMediaUrl(programme.coverImageUrl);
 
 					return (
 						<Link
@@ -126,9 +124,10 @@ export function ProgrammesFilterGrid({
 								<div className="space-y-4 lg:col-span-6">
 									<div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-[#F4FBFD] via-[#E2F5F8] to-[#BDE9F0]">
 										{hasImage && programme.coverImageUrl ? (
-											<Image
+											<SmartMedia
 												src={programme.coverImageUrl}
 												alt={programme.coverImageAlt ?? programme.title}
+												videoMode="card"
 												fill
 												preload={index === 0}
 												loading={index < 2 ? "eager" : undefined}

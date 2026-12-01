@@ -2,9 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, BookOpen } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { SmartMedia } from "@/components/design-system";
+import { isRenderableMediaUrl } from "@/lib/media-url";
 import type { ResolvedBlogCategory, ResolvedBlogPost } from "@/lib/queries/resources";
 import { cn } from "@/lib/utils";
 import { LoadMoreBar } from "./LoadMoreBar";
@@ -113,10 +114,7 @@ export function BlogFilterGrid({ initialCategories, initialPosts }: BlogFilterGr
 					<>
 						<div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
 							{visiblePosts.map((post, index) => {
-								const hasImage =
-									Boolean(post.coverImageUrl) &&
-									(post.coverImageUrl?.startsWith("https://") ||
-										post.coverImageUrl?.startsWith("/"));
+								const hasImage = isRenderableMediaUrl(post.coverImageUrl);
 								const dateLabel = post.publishedAt
 									? DATE_FORMATTER.format(new Date(post.publishedAt))
 									: null;
@@ -131,9 +129,10 @@ export function BlogFilterGrid({ initialCategories, initialPosts }: BlogFilterGr
 										<div>
 											<div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#F4FBFD] via-[#E2F5F8] to-[#BDE9F0]">
 												{hasImage && post.coverImageUrl ? (
-													<Image
+													<SmartMedia
 														src={post.coverImageUrl}
 														alt={post.coverImageAlt ?? post.title}
+														videoMode="card"
 														fill
 														preload={index === 0}
 														loading={index < 3 ? "eager" : undefined}

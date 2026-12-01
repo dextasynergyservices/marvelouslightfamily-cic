@@ -5,8 +5,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useState } from "react";
 import type { z } from "zod";
-import { AccentHeadline } from "@/components/design-system";
+import { AccentHeadline, SmartMedia } from "@/components/design-system";
 import { useCalmMode } from "@/components/providers/CalmModeProvider";
+import { isRenderableMediaUrl } from "@/lib/media-url";
 import { cn } from "@/lib/utils";
 import type { pillarWheelSchema } from "@/lib/validators/sections";
 
@@ -72,6 +73,19 @@ export function PillarsValuesSection({ data }: { data: PillarsValuesContent }) {
 			className={cn("px-3 py-2 sm:px-4", !effectiveCalmMode && pillarCount > 1 && "lg:h-[360vh]")}
 		>
 			<div className="relative flex min-h-[560px] w-full items-center overflow-hidden rounded-[24px] bg-brand-midnight px-5 py-14 text-white sm:px-8 sm:py-18 lg:sticky lg:top-4 lg:h-[calc(100svh-32px)] lg:min-h-0 lg:px-14">
+				{isRenderableMediaUrl(activePillar.imageUrl) ? (
+					<div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+						<SmartMedia
+							src={activePillar.imageUrl}
+							alt={activePillar.title}
+							videoMode="card"
+							fill
+							sizes="(max-width: 1024px) 100vw, 1320px"
+							className="object-cover opacity-35 transition-opacity duration-500"
+						/>
+						<div className="absolute inset-0 bg-gradient-to-r from-[#001845]/95 via-[#001845]/82 to-[#001845]/72" />
+					</div>
+				) : null}
 				<div
 					aria-hidden="true"
 					className="pointer-events-none absolute -top-24 right-10 size-96 rounded-full bg-brand-teal/20 blur-[100px]"

@@ -2,11 +2,11 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import Image from "next/image";
 import { useRef } from "react";
 import type { z } from "zod";
-import { AccentHeadline, PillButton } from "@/components/design-system";
+import { AccentHeadline, PillButton, SmartMedia } from "@/components/design-system";
 import { useCalmMode } from "@/components/providers/CalmModeProvider";
+import { isRenderableMediaUrl, isVideoMediaUrl } from "@/lib/media-url";
 import type { aboutHeroSchema } from "@/lib/validators/sections";
 
 export type AboutHeroContent = z.infer<typeof aboutHeroSchema>;
@@ -96,16 +96,20 @@ export function AboutHeroSection({ data }: { data: AboutHeroContent }) {
 					ref={imageRef}
 					className="relative mx-auto mt-10 aspect-[16/10] w-full max-w-[1040px] overflow-hidden rounded-[20px] bg-white/60 shadow-2xs sm:mt-14 sm:aspect-[16/9] sm:rounded-[24px]"
 				>
-					{data.imageUrl &&
-					(data.imageUrl.startsWith("https://") || data.imageUrl.startsWith("/")) ? (
-						<Image
+					{isRenderableMediaUrl(data.imageUrl) ? (
+						<SmartMedia
 							src={data.imageUrl}
 							alt={data.imageAlt || data.headline}
+							videoMode="ambient"
 							fill
 							preload
 							loading="eager"
 							sizes="(max-width: 768px) 100vw, 1040px"
-							className="object-cover object-center grayscale contrast-[1.04]"
+							className={
+								isVideoMediaUrl(data.imageUrl)
+									? "object-cover object-center"
+									: "object-cover object-center grayscale contrast-[1.04]"
+							}
 						/>
 					) : (
 						<div className="size-full bg-gradient-to-br from-[#F4FBFD] via-[#E2F5F8] to-[#BDE9F0]" />
