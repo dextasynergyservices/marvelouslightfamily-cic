@@ -6,6 +6,7 @@ import {
 	Heading,
 	Hr,
 	Html,
+	Img,
 	Link,
 	Preview,
 	Section,
@@ -33,6 +34,7 @@ export function EmailLayout({
 	children,
 }: EmailLayoutProps) {
 	const cleanBaseUrl = getEmailAppUrl(appUrl);
+	const logoUrl = buildEmailUrl("/images/logo-white.png", appUrl);
 	const safeguardingUrl = buildEmailUrl("/safeguarding", appUrl);
 	const privacyUrl = buildEmailUrl("/privacy", appUrl);
 
@@ -45,6 +47,14 @@ export function EmailLayout({
 			<Body style={styles.body}>
 				<Container style={styles.wrapper}>
 					<Section style={styles.headerBanner}>
+						<Link href={cleanBaseUrl} style={styles.logoLink}>
+							<Img
+								src={logoUrl}
+								alt="Marvellous Light Family CIC"
+								width="168"
+								style={styles.brandLogo}
+							/>
+						</Link>
 						<Text style={styles.brandWordmark}>MARVELLOUS LIGHT FAMILY CIC</Text>
 						<Text style={styles.badgePill}>{badgeLabel}</Text>
 						<Heading as="h1" style={styles.headerTitle}>
@@ -178,6 +188,17 @@ const styles = {
 		backgroundColor: "#77498a",
 		padding: "28px 32px 24px",
 		color: "#ffffff",
+	} satisfies React.CSSProperties,
+	logoLink: {
+		display: "inline-block",
+		margin: "0 0 14px",
+		textDecoration: "none",
+	} satisfies React.CSSProperties,
+	brandLogo: {
+		display: "block",
+		width: "168px",
+		maxWidth: "100%",
+		height: "auto",
 	} satisfies React.CSSProperties,
 	brandWordmark: {
 		margin: "0 0 10px",

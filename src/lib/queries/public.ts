@@ -215,3 +215,17 @@ export async function getPublishedBlogPosts() {
 		return { categories, posts };
 	});
 }
+
+export async function getPublishedPagesForSitemap() {
+	"use cache";
+	cacheLife("hours");
+	cacheTag(CACHE_TAGS.pages);
+
+	return runPublicQuery<{ slug: string; updatedAt: Date }[]>([], () =>
+		db
+			.select({ slug: pages.slug, updatedAt: pages.updatedAt })
+			.from(pages)
+			.where(eq(pages.status, "published"))
+			.orderBy(asc(pages.slug)),
+	);
+}

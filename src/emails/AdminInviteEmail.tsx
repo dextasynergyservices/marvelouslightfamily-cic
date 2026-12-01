@@ -33,8 +33,8 @@ export function AdminInviteEmail({
 			<Text style={emailStyles.paragraph}>Hello,</Text>
 			<Text style={emailStyles.paragraph}>
 				<strong>{invitedByName}</strong> has invited you (<strong>{recipientEmail}</strong>) to join
-				the <strong>Marvellous Light Family CIC</strong> staff website portal as an{" "}
-				<strong>{roleDisplay}</strong>.
+				the <strong>Marvellous Light Family CIC</strong> staff website portal as{" "}
+				{role === "admin" ? "an" : "a"} <strong>{roleDisplay}</strong>.
 			</Text>
 
 			<Section style={emailStyles.detailsBox}>
