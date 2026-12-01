@@ -44,7 +44,7 @@ describe("Phase 10 Launch Readiness: SEO, Security Headers & Email Grammar", () 
 		expect(urls.some((u) => u.includes("/preview"))).toBe(false);
 	});
 
-	it("proxy() enforces CSP nonces without unsafe-inline script-src and protects /admin/*", () => {
+	it("proxy() enforces PPR-compatible CSP without strict-dynamic nonces blocking hydration and protects /admin/*", () => {
 		const unauthAdminReq = new NextRequest("http://localhost:3000/admin/pages");
 		const redirectRes = proxy(unauthAdminReq);
 
@@ -62,8 +62,12 @@ describe("Phase 10 Launch Readiness: SEO, Security Headers & Email Grammar", () 
 			.map((d) => d.trim())
 			.find((d) => d.startsWith("script-src "));
 
-		expect(scriptDirective).toContain("'nonce-");
-		expect(scriptDirective).not.toContain("'unsafe-inline'");
+		expect(scriptDirective).toContain("'self'");
+		expect(scriptDirective).toContain("'unsafe-inline'");
+		expect(scriptDirective).not.toContain("'nonce-");
+		expect(scriptDirective).not.toContain("'strict-dynamic'");
+		expect(csp).toContain("object-src 'none'");
+		expect(csp).toContain("frame-ancestors 'none'");
 	});
 
 	it("AdminInviteEmail uses correct grammar for editor vs admin roles", async () => {
