@@ -80,7 +80,7 @@ export function CloudinaryPickerModal({
 				}),
 			});
 
-			const signPayload = (await signRes.json()) as {
+			const signPayload = (await signRes.json().catch(() => null)) as {
 				signature?: string;
 				timestamp?: number;
 				cloudName?: string;
@@ -88,10 +88,15 @@ export function CloudinaryPickerModal({
 				folder?: string;
 				resourceType?: "image" | "video" | "raw";
 				error?: string;
-			};
+			} | null;
 
-			if (!signRes.ok || !signPayload.signature || !signPayload.cloudName || !signPayload.apiKey) {
-				throw new Error(signPayload.error ?? "Unable to sign upload.");
+			if (
+				!signRes.ok ||
+				!signPayload?.signature ||
+				!signPayload?.cloudName ||
+				!signPayload?.apiKey
+			) {
+				throw new Error(signPayload?.error ?? "Unable to sign upload.");
 			}
 
 			const formData = new FormData();
@@ -138,9 +143,12 @@ export function CloudinaryPickerModal({
 				}),
 			});
 
-			const savedJson = (await saveRes.json()) as { asset?: MediaAsset; error?: string };
-			if (!saveRes.ok || !savedJson.asset) {
-				throw new Error(savedJson.error ?? "Unable to save uploaded media metadata.");
+			const savedJson = (await saveRes.json().catch(() => null)) as {
+				asset?: MediaAsset;
+				error?: string;
+			} | null;
+			if (!saveRes.ok || !savedJson?.asset) {
+				throw new Error(savedJson?.error ?? "Unable to save uploaded media metadata.");
 			}
 
 			toast.success("Media uploaded and saved.");

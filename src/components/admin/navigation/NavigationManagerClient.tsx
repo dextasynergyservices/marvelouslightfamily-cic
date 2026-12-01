@@ -38,9 +38,9 @@ export function NavigationManagerClient({ initial }: { initial: NavigationManage
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify(form),
 			});
-			const json = (await res.json()) as { ok?: boolean; error?: string };
-			if (!res.ok || !json.ok) {
-				toast.error(json.error ?? "Unable to save navigation.");
+			const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Unable to save navigation.");
 				return;
 			}
 			toast.success("Navigation & megamenu configuration saved.");

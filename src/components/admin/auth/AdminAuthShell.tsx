@@ -21,7 +21,8 @@ export function AdminAuthShell({ eyebrow, title, subtitle, children }: AdminAuth
 							alt="Marvellous Light Family CIC"
 							width={180}
 							height={54}
-							priority
+							preload
+							loading="eager"
 							className="h-12 w-auto object-contain"
 						/>
 					</Link>

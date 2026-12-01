@@ -171,14 +171,14 @@ export function SectionStudio({
 				}),
 			});
 
-			const json = (await res.json()) as {
+			const json = (await res.json().catch(() => null)) as {
 				page?: PageRecord;
 				sections?: PageSectionRecord[];
 				error?: string;
-			};
+			} | null;
 
-			if (!res.ok || !json.sections) {
-				toast.error(json.error ?? "Unable to save page draft.");
+			if (!res.ok || !json?.sections) {
+				toast.error(json?.error ?? "Unable to save page draft.");
 				return false;
 			}
 
@@ -221,9 +221,9 @@ export function SectionStudio({
 			const res = await fetch(`/api/admin/pages/${encodeURIComponent(initialPage.slug)}/publish`, {
 				method: "POST",
 			});
-			const json = (await res.json()) as { ok?: boolean; error?: string };
-			if (!res.ok || !json.ok) {
-				toast.error(json.error ?? "Unable to publish changes.");
+			const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Unable to publish changes.");
 				return;
 			}
 

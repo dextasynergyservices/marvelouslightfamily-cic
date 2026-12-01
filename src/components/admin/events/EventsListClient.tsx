@@ -11,6 +11,7 @@ import {
 	AdminRowActionsMenu,
 } from "@/components/admin/AdminRowActionsMenu";
 import type { EventRecord } from "@/db/schema/events";
+import { readJsonSafe } from "@/lib/admin/http";
 import type { AdminRole } from "@/lib/security/auth-guard";
 import { CreateEventModal } from "./CreateEventModal";
 
@@ -30,15 +31,19 @@ export function EventsListClient({
 	const [modalOpen, setModalOpen] = useState(false);
 
 	async function handleDelete(item: EventSummaryRow) {
-		const res = await fetch(`/api/admin/events/${item.id}`, { method: "DELETE" });
-		const json = (await res.json()) as { ok?: boolean; error?: string };
-		if (!res.ok || !json.ok) {
-			toast.error(json.error ?? "Unable to delete event.");
-			return;
+		try {
+			const res = await fetch(`/api/admin/events/${item.id}`, { method: "DELETE" });
+			const json = await readJsonSafe<{ ok?: boolean; error?: string }>(res);
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Unable to delete event.");
+				return;
+			}
+			setRows((prev) => prev.filter((r) => r.id !== item.id));
+			toast.success(`Deleted "${item.title}".`);
+			router.refresh();
+		} catch {
+			toast.error("Network error while deleting event.");
 		}
-		setRows((prev) => prev.filter((r) => r.id !== item.id));
-		toast.success(`Deleted "${item.title}".`);
-		router.refresh();
 	}
 
 	const columns: AdminDataTableColumn<EventSummaryRow>[] = [

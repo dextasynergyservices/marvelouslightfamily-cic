@@ -25,9 +25,9 @@ export function SettingsStudioClient({ initial }: { initial: UpdateSiteSettingsI
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify(form),
 			});
-			const json = (await res.json()) as { ok?: boolean; error?: string };
-			if (!res.ok || !json.ok) {
-				toast.error(json.error ?? "Unable to save settings.");
+			const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Unable to save settings.");
 				return;
 			}
 			toast.success("Site settings published cleanly.");

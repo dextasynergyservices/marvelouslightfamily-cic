@@ -1,6 +1,6 @@
 import { asc, eq } from "drizzle-orm";
 import { z } from "zod";
-import { db } from "@/db";
+import { db, hasLiveDatabaseUrl } from "@/db";
 import { type PageRecord, type PageSectionRecord, pageSections, pages } from "@/db/schema/cms";
 import { sanitizeRichHtml } from "@/lib/sanitize";
 import { type PageSectionContent, pageSectionContentSchema } from "@/lib/validators/sections";
@@ -79,6 +79,10 @@ export function sanitizeSectionDraftContent(content: PageSectionContent): PageSe
 
 /** Loads all CMS pages along with section totals and draft-diff indicators. */
 export async function getAdminPagesList(): Promise<AdminPageListItem[]> {
+	if (!hasLiveDatabaseUrl()) {
+		return [];
+	}
+
 	const [allPages, allSections] = await Promise.all([
 		db.select().from(pages).orderBy(asc(pages.pageType), asc(pages.title)),
 		db
@@ -124,6 +128,10 @@ export interface AdminPageStudioData {
 
 /** Loads one CMS page and its ordered `page_sections` for the Studio workspace. */
 export async function getAdminPageStudioBySlug(slug: string): Promise<AdminPageStudioData | null> {
+	if (!hasLiveDatabaseUrl()) {
+		return null;
+	}
+
 	const [page] = await db.select().from(pages).where(eq(pages.slug, slug)).limit(1);
 	if (!page) {
 		return null;

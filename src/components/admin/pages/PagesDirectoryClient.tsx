@@ -10,6 +10,7 @@ import {
 	type AdminRowActionItem,
 	AdminRowActionsMenu,
 } from "@/components/admin/AdminRowActionsMenu";
+import { readJsonSafe } from "@/lib/admin/http";
 import type { AdminPageListItem } from "@/lib/admin/pages";
 import type { AdminRole } from "@/lib/security/auth-guard";
 import { CreateCustomPageModal } from "./CreateCustomPageModal";
@@ -29,17 +30,21 @@ export function PagesDirectoryClient({
 		if (page.pageType !== "custom") {
 			return;
 		}
-		const res = await fetch(`/api/admin/pages/${encodeURIComponent(page.slug)}`, {
-			method: "DELETE",
-		});
-		const json = (await res.json()) as { ok?: boolean; error?: string };
-		if (!res.ok || !json.ok) {
-			toast.error(json.error ?? "Unable to delete custom page.");
-			return;
+		try {
+			const res = await fetch(`/api/admin/pages/${encodeURIComponent(page.slug)}`, {
+				method: "DELETE",
+			});
+			const json = await readJsonSafe<{ ok?: boolean; error?: string }>(res);
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Unable to delete custom page.");
+				return;
+			}
+			setPages((prev) => prev.filter((item) => item.id !== page.id));
+			toast.success(`Deleted "/${page.slug}".`);
+			router.refresh();
+		} catch {
+			toast.error("Network error while deleting custom page.");
 		}
-		setPages((prev) => prev.filter((item) => item.id !== page.id));
-		toast.success(`Deleted "/${page.slug}".`);
-		router.refresh();
 	}
 
 	const columns: AdminDataTableColumn<AdminPageListItem>[] = [

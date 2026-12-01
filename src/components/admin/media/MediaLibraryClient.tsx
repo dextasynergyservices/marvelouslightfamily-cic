@@ -37,15 +37,19 @@ export function MediaLibraryClient({ initialAssets }: { initialAssets: MediaAsse
 	}
 
 	async function handleDelete(id: string) {
-		const res = await fetch(`/api/admin/media?id=${encodeURIComponent(id)}`, {
-			method: "DELETE",
-		});
-		if (!res.ok) {
-			toast.error("Unable to delete asset.");
-			return;
+		try {
+			const res = await fetch(`/api/admin/media?id=${encodeURIComponent(id)}`, {
+				method: "DELETE",
+			});
+			if (!res.ok) {
+				toast.error("Unable to delete asset.");
+				return;
+			}
+			toast.success("Asset deleted from Cloudinary & database.");
+			setAssets((prev) => prev.filter((a) => a.id !== id));
+		} catch {
+			toast.error("Network error while deleting asset.");
 		}
-		toast.success("Asset deleted from Cloudinary & database.");
-		setAssets((prev) => prev.filter((a) => a.id !== id));
 	}
 
 	const visible = folder === "all" ? assets : assets.filter((item) => item.folder === folder);

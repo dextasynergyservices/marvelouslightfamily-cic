@@ -112,7 +112,7 @@ export function BlogFilterGrid({ initialCategories, initialPosts }: BlogFilterGr
 				) : (
 					<>
 						<div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-							{visiblePosts.map((post) => {
+							{visiblePosts.map((post, index) => {
 								const hasImage =
 									Boolean(post.coverImageUrl) &&
 									(post.coverImageUrl?.startsWith("https://") ||
@@ -135,6 +135,8 @@ export function BlogFilterGrid({ initialCategories, initialPosts }: BlogFilterGr
 														src={post.coverImageUrl}
 														alt={post.coverImageAlt ?? post.title}
 														fill
+														preload={index === 0}
+														loading={index < 3 ? "eager" : undefined}
 														sizes="(max-width: 768px) 100vw, 400px"
 														className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
 													/>

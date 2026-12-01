@@ -237,12 +237,12 @@ export function DynamicFormFieldBuilder({
 				}),
 			});
 
-			const json = (await res.json()) as {
+			const json = (await res.json().catch(() => null)) as {
 				fields?: typeof initialFields;
 				error?: string;
-			};
-			if (!res.ok || !json.fields) {
-				toast.error(json.error ?? "Unable to save form fields.");
+			} | null;
+			if (!res.ok || !json?.fields) {
+				toast.error(json?.error ?? "Unable to save form fields.");
 				return;
 			}
 

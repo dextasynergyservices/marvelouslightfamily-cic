@@ -49,9 +49,12 @@ export function CreateEventModal({ open, onClose }: { open: boolean; onClose: ()
 					status: "draft",
 				}),
 			});
-			const json = (await res.json()) as { event?: { id: string }; error?: string };
-			if (!res.ok || !json.event) {
-				toast.error(json.error ?? "Unable to create event.");
+			const json = (await res.json().catch(() => null)) as {
+				event?: { id: string };
+				error?: string;
+			} | null;
+			if (!res.ok || !json?.event) {
+				toast.error(json?.error ?? "Unable to create event.");
 				return;
 			}
 			toast.success("Event draft created. Opening workspace...");

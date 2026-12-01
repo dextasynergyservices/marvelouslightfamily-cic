@@ -20,6 +20,7 @@ import {
 import { RichTextEditor } from "@/components/admin/SectionEditors/RichTextEditor";
 import type { EventFormField, EventRecord } from "@/db/schema/events";
 import { toSlug } from "@/lib/admin/cms-validators";
+import { readJsonSafe } from "@/lib/admin/http";
 import { cn } from "@/lib/utils";
 
 type TabId = "details" | "capacity" | "fields" | "registrations";
@@ -90,13 +91,15 @@ export function EventWorkspaceClient({
 					seoDescription: form.seoDescription || null,
 				}),
 			});
-			const json = (await res.json()) as { event?: EventRecord; error?: string };
-			if (!res.ok || !json.event) {
-				toast.error(json.error ?? "Unable to save event.");
+			const json = await readJsonSafe<{ event?: EventRecord; error?: string }>(res);
+			if (!res.ok || !json?.event) {
+				toast.error(json?.error ?? "Unable to save event.");
 				return;
 			}
-			toast.success("Event settings saved.");
+			toast.success("Event settings saved and published to the website.");
 			router.refresh();
+		} catch {
+			toast.error("Network error while saving event.");
 		} finally {
 			setSaving(false);
 		}
@@ -331,19 +334,21 @@ export function EventWorkspaceClient({
 						</>
 					)}
 
-					<div className="flex justify-end border-t border-ink/10 pt-4">
-						<button
-							type="submit"
-							disabled={saving}
-							className="inline-flex items-center gap-2 rounded-full bg-brand-teal px-6 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
-						>
-							{saving ? (
-								<Loader2 className="size-4 animate-spin" aria-hidden="true" />
-							) : (
-								<Save className="size-4" aria-hidden="true" />
-							)}
-							Save Changes
-						</button>
+					<div className="sticky bottom-3 z-20 flex justify-end pt-2">
+						<div className="rounded-full bg-white/95 p-1.5 shadow-lg ring-1 ring-ink/10 backdrop-blur-md">
+							<button
+								type="submit"
+								disabled={saving}
+								className="inline-flex items-center gap-2 rounded-full bg-brand-teal px-6 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
+							>
+								{saving ? (
+									<Loader2 className="size-4 animate-spin" aria-hidden="true" />
+								) : (
+									<Save className="size-4" aria-hidden="true" />
+								)}
+								{saving ? "Saving..." : "Save Changes"}
+							</button>
+						</div>
 					</div>
 				</form>
 			) : null}

@@ -11,6 +11,7 @@ import {
 	AdminRowActionsMenu,
 } from "@/components/admin/AdminRowActionsMenu";
 import type { Programme } from "@/db/schema/content";
+import { readJsonSafe } from "@/lib/admin/http";
 import type { AdminRole } from "@/lib/security/auth-guard";
 import { CreateProgrammeModal } from "./CreateProgrammeModal";
 
@@ -30,15 +31,19 @@ export function ProgrammesListClient({
 	const [modalOpen, setModalOpen] = useState(false);
 
 	async function handleDelete(item: ProgrammeSummaryRow) {
-		const res = await fetch(`/api/admin/programmes/${item.id}`, { method: "DELETE" });
-		const json = (await res.json()) as { ok?: boolean; error?: string };
-		if (!res.ok || !json.ok) {
-			toast.error(json.error ?? "Unable to delete programme.");
-			return;
+		try {
+			const res = await fetch(`/api/admin/programmes/${item.id}`, { method: "DELETE" });
+			const json = await readJsonSafe<{ ok?: boolean; error?: string }>(res);
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Unable to delete programme.");
+				return;
+			}
+			setRows((prev) => prev.filter((r) => r.id !== item.id));
+			toast.success(`Deleted "${item.title}".`);
+			router.refresh();
+		} catch {
+			toast.error("Network error while deleting programme.");
 		}
-		setRows((prev) => prev.filter((r) => r.id !== item.id));
-		toast.success(`Deleted "${item.title}".`);
-		router.refresh();
 	}
 
 	const columns: AdminDataTableColumn<ProgrammeSummaryRow>[] = [

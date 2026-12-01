@@ -100,7 +100,8 @@ export function AboutHeroSection({ data }: { data: AboutHeroContent }) {
 						src={data.imageUrl}
 						alt={data.imageAlt}
 						fill
-						priority
+						preload
+						loading="eager"
 						sizes="(max-width: 768px) 100vw, 1040px"
 						className="object-cover object-center grayscale contrast-[1.04]"
 					/>
