@@ -1,19 +1,9 @@
 import { v2 as cloudinary } from "cloudinary";
 import { z } from "zod";
+import { ALLOWED_CLOUDINARY_FOLDERS, type CloudinaryFolder } from "@/lib/cloudinary-folders";
 import { requireCloudinaryEnv } from "@/lib/env";
 
-export const ALLOWED_CLOUDINARY_FOLDERS = [
-	"mlfcic/hero",
-	"mlfcic/services",
-	"mlfcic/events",
-	"mlfcic/blog",
-	"mlfcic/programmes",
-	"mlfcic/team",
-	"mlfcic/partners",
-	"mlfcic/attachments",
-] as const;
-
-export type CloudinaryFolder = (typeof ALLOWED_CLOUDINARY_FOLDERS)[number];
+export { ALLOWED_CLOUDINARY_FOLDERS, type CloudinaryFolder };
 
 export const ALLOWED_IMAGE_MIMES = [
 	"image/jpeg",
