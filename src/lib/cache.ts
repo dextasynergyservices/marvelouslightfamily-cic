@@ -1,4 +1,4 @@
-import { updateTag } from "next/cache";
+import { revalidatePath, revalidateTag, updateTag } from "next/cache";
 
 export const CACHE_TAGS = {
 	siteSettings: "site-settings",
@@ -96,9 +96,82 @@ export const serverMemoryCache = new MemoryTtlCache({
 	defaultTtlMs: 30_000,
 });
 
+function revalidatePathsForTags(tags: string[]): void {
+	const pathsToRevalidate = new Map<string, "layout" | "page">();
+
+	for (const tag of tags) {
+		if (tag === CACHE_TAGS.siteSettings || tag === CACHE_TAGS.navigation) {
+			pathsToRevalidate.set("/", "layout");
+			continue;
+		}
+		if (tag === CACHE_TAGS.pages) {
+			pathsToRevalidate.set("/", "layout");
+			continue;
+		}
+		if (tag.startsWith("page:")) {
+			const slug = tag.slice(5);
+			if (slug === "home") {
+				pathsToRevalidate.set("/", "page");
+			} else if (slug) {
+				pathsToRevalidate.set(`/${slug}`, "page");
+			}
+			continue;
+		}
+		if (tag === CACHE_TAGS.services) {
+			pathsToRevalidate.set("/services", "page");
+			pathsToRevalidate.set("/", "layout");
+			continue;
+		}
+		if (tag.startsWith("service:")) {
+			const slug = tag.slice(8);
+			if (slug) pathsToRevalidate.set(`/services/${slug}`, "page");
+			continue;
+		}
+		if (tag === CACHE_TAGS.events) {
+			pathsToRevalidate.set("/events", "page");
+			pathsToRevalidate.set("/services", "layout");
+			pathsToRevalidate.set("/api/public/events", "page");
+			continue;
+		}
+		if (tag.startsWith("event:")) {
+			const slug = tag.slice(6);
+			if (slug) pathsToRevalidate.set(`/events/${slug}`, "page");
+			continue;
+		}
+		if (tag === CACHE_TAGS.programmes) {
+			pathsToRevalidate.set("/programmes", "page");
+			pathsToRevalidate.set("/api/public/programmes", "page");
+			continue;
+		}
+		if (tag.startsWith("programme:")) {
+			const slug = tag.slice(10);
+			if (slug) pathsToRevalidate.set(`/programmes/${slug}`, "page");
+			continue;
+		}
+		if (tag === CACHE_TAGS.blog) {
+			pathsToRevalidate.set("/blog", "page");
+			pathsToRevalidate.set("/api/public/blog", "page");
+			continue;
+		}
+		if (tag.startsWith("blog:")) {
+			const slug = tag.slice(5);
+			if (slug) pathsToRevalidate.set(`/blog/${slug}`, "page");
+		}
+	}
+
+	for (const [path, type] of pathsToRevalidate) {
+		try {
+			revalidatePath(path, type);
+		} catch {
+			// Ignore outside Next.js server request contexts (e.g. unit tests)
+		}
+	}
+}
+
 /**
- * Invalidates Next.js 16 `'use cache'` tags immediately via `updateTag`
- * alongside matching in-memory cache prefixes.
+ * Immediately expires Next.js 16 `'use cache'` tags and public routes from both
+ * API Route Handlers (`revalidateTag(..., { expire: 0 })` + `revalidatePath`)
+ * and Server Actions (`updateTag`), alongside matching in-memory cache prefixes.
  */
 export function invalidateCacheTags(tags: string[], memoryPrefixes: string[] = []): void {
 	for (const prefix of memoryPrefixes) {
@@ -107,9 +180,16 @@ export function invalidateCacheTags(tags: string[], memoryPrefixes: string[] = [
 
 	for (const tag of tags) {
 		try {
+			revalidateTag(tag, { expire: 0 });
+		} catch {
+			// Fallback for unit tests or contexts where revalidateTag is inactive
+		}
+		try {
 			updateTag(tag);
 		} catch {
-			// updateTag is only active inside Next.js server request/action contexts
+			// updateTag only runs inside Server Actions; Route Handlers use revalidateTag above
 		}
 	}
+
+	revalidatePathsForTags(tags);
 }

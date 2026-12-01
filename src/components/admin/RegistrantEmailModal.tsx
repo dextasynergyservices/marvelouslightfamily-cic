@@ -148,9 +148,13 @@ export function RegistrantEmailModal({
 				}),
 			});
 
-			const json = (await res.json()) as { ok?: boolean; sentCount?: number; error?: string };
-			if (!res.ok || !json.ok) {
-				toast.error(json.error ?? "Failed to dispatch emails.");
+			const json = (await res.json().catch(() => null)) as {
+				ok?: boolean;
+				sentCount?: number;
+				error?: string;
+			} | null;
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Failed to dispatch emails.");
 				return;
 			}
 

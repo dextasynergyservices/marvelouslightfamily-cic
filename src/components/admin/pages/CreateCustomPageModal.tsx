@@ -45,9 +45,12 @@ export function CreateCustomPageModal({ open, onClose }: { open: boolean; onClos
 				}),
 			});
 
-			const json = (await res.json()) as { page?: { slug: string }; error?: string };
-			if (!res.ok || !json.page) {
-				toast.error(json.error ?? "Unable to create custom page.");
+			const json = (await res.json().catch(() => null)) as {
+				page?: { slug: string };
+				error?: string;
+			} | null;
+			if (!res.ok || !json?.page) {
+				toast.error(json?.error ?? "Unable to create custom page.");
 				return;
 			}
 

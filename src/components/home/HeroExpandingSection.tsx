@@ -307,7 +307,8 @@ function HeroMediaSurface({ media }: { media: HeroExpandingContent["media"] }) {
 				src={media.url}
 				alt={media.alt}
 				fill
-				priority
+				preload
+				loading="eager"
 				sizes="(max-width: 1024px) 100vw, 60vw"
 				className="object-cover"
 			/>

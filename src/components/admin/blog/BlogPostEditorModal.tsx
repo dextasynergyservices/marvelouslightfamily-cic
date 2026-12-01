@@ -118,9 +118,12 @@ export function BlogPostEditorModal({
 				}),
 			});
 
-			const json = (await res.json()) as { post?: BlogPost; error?: string };
-			if (!res.ok || !json.post) {
-				toast.error(json.error ?? "Unable to save article.");
+			const json = (await res.json().catch(() => null)) as {
+				post?: BlogPost;
+				error?: string;
+			} | null;
+			if (!res.ok || !json?.post) {
+				toast.error(json?.error ?? "Unable to save article.");
 				return;
 			}
 

@@ -42,7 +42,7 @@ export function ProgrammesFilterGrid({
 	return (
 		<section className="w-full bg-smoke px-4 pb-16 sm:pb-24">
 			<div className="mx-auto max-w-[1200px] space-y-6">
-				{visibleProgrammes.map((programme) => {
+				{visibleProgrammes.map((programme, index) => {
 					const isFull = programme.remainingSpots !== null && programme.remainingSpots <= 0;
 					const hasImage =
 						Boolean(programme.coverImageUrl) &&
@@ -130,6 +130,8 @@ export function ProgrammesFilterGrid({
 												src={programme.coverImageUrl}
 												alt={programme.coverImageAlt ?? programme.title}
 												fill
+												preload={index === 0}
+												loading={index < 2 ? "eager" : undefined}
 												sizes="(max-width: 1024px) 100vw, 560px"
 												className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
 											/>

@@ -83,7 +83,8 @@ export function ServiceDetailHeroSection({ service }: { service: ResolvedService
 											src={service.cardImageUrl}
 											alt={service.title}
 											fill
-											priority
+											preload
+											loading="eager"
 											sizes="(max-width: 1024px) 100vw, 520px"
 											className="object-cover"
 										/>

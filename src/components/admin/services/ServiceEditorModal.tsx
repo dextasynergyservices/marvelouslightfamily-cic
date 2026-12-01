@@ -129,9 +129,12 @@ export function ServiceEditorModal({
 				}),
 			});
 
-			const json = (await res.json()) as { service?: Service; error?: string };
-			if (!res.ok || !json.service) {
-				toast.error(json.error ?? "Unable to save service.");
+			const json = (await res.json().catch(() => null)) as {
+				service?: Service;
+				error?: string;
+			} | null;
+			if (!res.ok || !json?.service) {
+				toast.error(json?.error ?? "Unable to save service.");
 				return;
 			}
 

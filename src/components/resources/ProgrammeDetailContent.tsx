@@ -78,7 +78,8 @@ export async function ProgrammeDetailContent({
 						src={programme.coverImageUrl}
 						alt={programme.coverImageAlt ?? programme.title}
 						fill
-						priority
+						preload
+						loading="eager"
 						sizes="(max-width: 1024px) 100vw, 820px"
 						className="object-cover"
 					/>

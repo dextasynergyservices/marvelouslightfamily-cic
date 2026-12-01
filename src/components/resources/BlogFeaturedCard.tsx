@@ -33,6 +33,8 @@ export function BlogFeaturedCard({ post }: { post: ResolvedBlogPost }) {
 							src={post.coverImageUrl}
 							alt={post.coverImageAlt ?? post.title}
 							fill
+							preload
+							loading="eager"
 							sizes="700px"
 							className="object-cover"
 						/>
