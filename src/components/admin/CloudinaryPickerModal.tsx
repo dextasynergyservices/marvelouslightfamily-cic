@@ -5,6 +5,7 @@ import Image from "next/image";
 import { type ChangeEvent, useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { AdminConfirmDialog } from "@/components/admin/AdminConfirmDialog";
+import { BrandVideoPlayer } from "@/components/design-system";
 import type { MediaAsset } from "@/db/schema/cms";
 import { ALLOWED_CLOUDINARY_FOLDERS, type CloudinaryFolder } from "@/lib/cloudinary-folders";
 
@@ -364,13 +365,7 @@ export function CloudinaryPickerModal({
 												className="object-cover transition-transform group-hover:scale-105"
 											/>
 										) : item.resourceType === "video" ? (
-											<video
-												src={item.secureUrl}
-												muted
-												playsInline
-												preload="metadata"
-												className="size-full object-cover"
-											/>
+											<BrandVideoPlayer src={item.secureUrl} alt={item.altText} mode="card" />
 										) : (
 											<div className="flex size-full flex-col items-center justify-center gap-1 p-3 text-xs text-brand-navy">
 												<Download className="size-5 text-brand-teal" aria-hidden="true" />

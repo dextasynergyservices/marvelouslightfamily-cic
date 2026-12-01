@@ -8,6 +8,7 @@ import {
 	StringListEditor,
 	TextAreaInput,
 	TextInput,
+	useStableListKeys,
 } from "./EditorPrimitives";
 
 type EditorialHoverListData = Extract<PageSectionContent, { sectionType: "editorial_hover_list" }>;
@@ -23,6 +24,8 @@ export function EditorialHoverListEditor({
 	data: EditorialHoverListData;
 	onChange: (next: EditorialHoverListData) => void;
 }) {
+	const rowKeys = useStableListKeys(data.rows.length, "hover-row");
+
 	return (
 		<div className="space-y-5">
 			<TextInput
@@ -37,7 +40,8 @@ export function EditorialHoverListEditor({
 					</p>
 					<button
 						type="button"
-						onClick={() =>
+						onClick={() => {
+							rowKeys.appendKey();
 							onChange({
 								...data,
 								rows: [
@@ -51,8 +55,8 @@ export function EditorialHoverListEditor({
 										href: "/services",
 									},
 								],
-							})
-						}
+							});
+						}}
 						className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 					>
 						<Plus className="size-3.5" aria-hidden="true" />
@@ -62,7 +66,7 @@ export function EditorialHoverListEditor({
 
 				{data.rows.map((row, idx) => (
 					<div
-						key={`${row.indexLabel}-${row.title}-${row.href}`}
+						key={rowKeys.getKey(idx)}
 						className="space-y-3 rounded-[16px] border border-ink/10 bg-smoke/50 p-4"
 					>
 						<div className="flex items-center justify-between">
@@ -70,7 +74,10 @@ export function EditorialHoverListEditor({
 							<button
 								type="button"
 								disabled={data.rows.length <= 1}
-								onClick={() => onChange({ ...data, rows: data.rows.filter((_, i) => i !== idx) })}
+								onClick={() => {
+									rowKeys.removeKeyAt(idx);
+									onChange({ ...data, rows: data.rows.filter((_, i) => i !== idx) });
+								}}
 								className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-brand-coral disabled:opacity-30"
 							>
 								<Trash2 className="size-3.5" aria-hidden="true" />
@@ -168,6 +175,8 @@ export function PillarWheelEditor({
 	data: PillarWheelData;
 	onChange: (next: PillarWheelData) => void;
 }) {
+	const pillarKeys = useStableListKeys(data.pillars.length, "pillar");
+
 	return (
 		<div className="space-y-5">
 			<TextInput
@@ -181,15 +190,16 @@ export function PillarWheelEditor({
 				</p>
 				<button
 					type="button"
-					onClick={() =>
+					onClick={() => {
+						pillarKeys.appendKey();
 						onChange({
 							...data,
 							pillars: [
 								...data.pillars,
 								{ title: "New Pillar", tag: "Core", description: "Describe this pillar." },
 							],
-						})
-					}
+						});
+					}}
 					className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 				>
 					<Plus className="size-3.5" aria-hidden="true" />
@@ -199,7 +209,7 @@ export function PillarWheelEditor({
 
 			{data.pillars.map((pillar, idx) => (
 				<div
-					key={`${pillar.title}-${pillar.tag}`}
+					key={pillarKeys.getKey(idx)}
 					className="space-y-3 rounded-[16px] border border-ink/10 bg-smoke/50 p-4"
 				>
 					<div className="flex items-center justify-between">
@@ -207,12 +217,13 @@ export function PillarWheelEditor({
 						<button
 							type="button"
 							disabled={data.pillars.length <= 1}
-							onClick={() =>
+							onClick={() => {
+								pillarKeys.removeKeyAt(idx);
 								onChange({
 									...data,
 									pillars: data.pillars.filter((_, i) => i !== idx),
-								})
-							}
+								});
+							}}
 							className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-brand-coral disabled:opacity-30"
 						>
 							<Trash2 className="size-3.5" aria-hidden="true" />
@@ -278,6 +289,8 @@ export function StickyDeckEditor({
 	data: StickyDeckData;
 	onChange: (next: StickyDeckData) => void;
 }) {
+	const cardKeys = useStableListKeys(data.cards.length, "deck-card");
+
 	return (
 		<div className="space-y-5">
 			<TextInput
@@ -291,7 +304,8 @@ export function StickyDeckEditor({
 				</p>
 				<button
 					type="button"
-					onClick={() =>
+					onClick={() => {
+						cardKeys.appendKey();
 						onChange({
 							...data,
 							cards: [
@@ -303,8 +317,8 @@ export function StickyDeckEditor({
 									href: "/programmes",
 								},
 							],
-						})
-					}
+						});
+					}}
 					className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 				>
 					<Plus className="size-3.5" aria-hidden="true" />
@@ -314,7 +328,7 @@ export function StickyDeckEditor({
 
 			{data.cards.map((card, idx) => (
 				<div
-					key={`${card.title}-${card.href}`}
+					key={cardKeys.getKey(idx)}
 					className="space-y-3 rounded-[16px] border border-ink/10 bg-smoke/50 p-4"
 				>
 					<div className="flex items-center justify-between">
@@ -322,7 +336,10 @@ export function StickyDeckEditor({
 						<button
 							type="button"
 							disabled={data.cards.length <= 1}
-							onClick={() => onChange({ ...data, cards: data.cards.filter((_, i) => i !== idx) })}
+							onClick={() => {
+								cardKeys.removeKeyAt(idx);
+								onChange({ ...data, cards: data.cards.filter((_, i) => i !== idx) });
+							}}
 							className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-brand-coral disabled:opacity-30"
 						>
 							<Trash2 className="size-3.5" aria-hidden="true" />
@@ -410,6 +427,8 @@ export function ApproachStepsEditor({
 	data: ApproachStepsData;
 	onChange: (next: ApproachStepsData) => void;
 }) {
+	const stepKeys = useStableListKeys(data.steps.length, "step");
+
 	return (
 		<div className="space-y-5">
 			<TextInput
@@ -429,7 +448,8 @@ export function ApproachStepsEditor({
 				</p>
 				<button
 					type="button"
-					onClick={() =>
+					onClick={() => {
+						stepKeys.appendKey();
 						onChange({
 							...data,
 							steps: [
@@ -440,8 +460,8 @@ export function ApproachStepsEditor({
 									description: "How we support children gently.",
 								},
 							],
-						})
-					}
+						});
+					}}
 					className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 				>
 					<Plus className="size-3.5" aria-hidden="true" />
@@ -451,7 +471,7 @@ export function ApproachStepsEditor({
 
 			{data.steps.map((step, idx) => (
 				<div
-					key={`${step.stepLabel}-${step.title}`}
+					key={stepKeys.getKey(idx)}
 					className="space-y-3 rounded-[16px] border border-ink/10 bg-smoke/50 p-4"
 				>
 					<div className="flex items-center justify-between">
@@ -459,7 +479,10 @@ export function ApproachStepsEditor({
 						<button
 							type="button"
 							disabled={data.steps.length <= 1}
-							onClick={() => onChange({ ...data, steps: data.steps.filter((_, i) => i !== idx) })}
+							onClick={() => {
+								stepKeys.removeKeyAt(idx);
+								onChange({ ...data, steps: data.steps.filter((_, i) => i !== idx) });
+							}}
 							className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-brand-coral disabled:opacity-30"
 						>
 							<Trash2 className="size-3.5" aria-hidden="true" />
@@ -512,6 +535,8 @@ export function ImpactCardsEditor({
 	data: ImpactCardsData;
 	onChange: (next: ImpactCardsData) => void;
 }) {
+	const quoteKeys = useStableListKeys(data.cards.length, "impact");
+
 	return (
 		<div className="space-y-5">
 			<TextAreaInput
@@ -531,7 +556,8 @@ export function ImpactCardsEditor({
 				</p>
 				<button
 					type="button"
-					onClick={() =>
+					onClick={() => {
+						quoteKeys.appendKey();
 						onChange({
 							...data,
 							cards: [
@@ -542,8 +568,8 @@ export function ImpactCardsEditor({
 									tag: "Community Voice",
 								},
 							],
-						})
-					}
+						});
+					}}
 					className="inline-flex items-center gap-1 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-medium text-brand-teal hover:bg-brand-teal hover:text-white"
 				>
 					<Plus className="size-3.5" aria-hidden="true" />
@@ -553,7 +579,7 @@ export function ImpactCardsEditor({
 
 			{data.cards.map((card, idx) => (
 				<div
-					key={`${card.attribution}-${card.tag}`}
+					key={quoteKeys.getKey(idx)}
 					className="space-y-3 rounded-[16px] border border-ink/10 bg-smoke/50 p-4"
 				>
 					<div className="flex items-center justify-between">
@@ -561,7 +587,10 @@ export function ImpactCardsEditor({
 						<button
 							type="button"
 							disabled={data.cards.length <= 1}
-							onClick={() => onChange({ ...data, cards: data.cards.filter((_, i) => i !== idx) })}
+							onClick={() => {
+								quoteKeys.removeKeyAt(idx);
+								onChange({ ...data, cards: data.cards.filter((_, i) => i !== idx) });
+							}}
 							className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-brand-coral disabled:opacity-30"
 						>
 							<Trash2 className="size-3.5" aria-hidden="true" />

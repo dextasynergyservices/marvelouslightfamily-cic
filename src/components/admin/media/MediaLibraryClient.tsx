@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { AdminConfirmDialog } from "@/components/admin/AdminConfirmDialog";
 import { CloudinaryPickerModal } from "@/components/admin/CloudinaryPickerModal";
+import { BrandVideoPlayer } from "@/components/design-system";
 import type { MediaAsset } from "@/db/schema/cms";
 import { ALLOWED_CLOUDINARY_FOLDERS } from "@/lib/cloudinary-folders";
 
@@ -119,14 +120,7 @@ export function MediaLibraryClient({ initialAssets }: { initialAssets: MediaAsse
 										className="object-cover"
 									/>
 								) : item.resourceType === "video" ? (
-									<video
-										src={item.secureUrl}
-										muted
-										playsInline
-										controls
-										preload="metadata"
-										className="size-full object-cover"
-									/>
+									<BrandVideoPlayer src={item.secureUrl} alt={item.altText} mode="player" />
 								) : (
 									<div className="flex size-full items-center justify-center text-xs font-semibold text-brand-navy uppercase">
 										{item.resourceType}
