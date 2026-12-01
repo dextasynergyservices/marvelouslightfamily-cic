@@ -31,11 +31,13 @@ const DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
 	day: "numeric",
 	month: "short",
 	year: "numeric",
+	timeZone: "Europe/London",
 });
 
 const TIME_FORMATTER = new Intl.DateTimeFormat("en-GB", {
 	hour: "2-digit",
 	minute: "2-digit",
+	timeZone: "Europe/London",
 });
 
 /**

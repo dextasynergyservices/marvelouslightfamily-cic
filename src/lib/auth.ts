@@ -19,14 +19,33 @@ function resolveAuthSecret(): string {
 	throw new Error("BETTER_AUTH_SECRET (>= 32 characters) is required for Better Auth.");
 }
 
+const authBaseUrl =
+	process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+
+function resolveTrustedOrigins(baseUrl: string): string[] {
+	try {
+		const url = new URL(baseUrl);
+		const origins = new Set<string>([url.origin]);
+		if (url.hostname !== "localhost" && !url.hostname.startsWith("127.")) {
+			const counterHost = url.hostname.startsWith("www.")
+				? url.hostname.slice(4)
+				: `www.${url.hostname}`;
+			origins.add(`${url.protocol}//${counterHost}${url.port ? `:${url.port}` : ""}`);
+		}
+		return Array.from(origins);
+	} catch {
+		return [baseUrl];
+	}
+}
+
 export const auth = betterAuth({
 	database: drizzleAdapter(db, {
 		provider: "pg",
 		schema,
 	}),
 	secret: resolveAuthSecret(),
-	baseURL:
-		process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+	baseURL: authBaseUrl,
+	trustedOrigins: resolveTrustedOrigins(authBaseUrl),
 	emailAndPassword: {
 		enabled: true,
 		disableSignUp: true,

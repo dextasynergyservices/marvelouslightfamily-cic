@@ -2,7 +2,6 @@
 
 import { ExternalLink, LogOut, Menu } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import type { AdminSessionUser } from "@/lib/security/auth-guard";
@@ -14,19 +13,35 @@ export function AdminTopbar({
 	user: AdminSessionUser;
 	onOpenMobileNav: () => void;
 }) {
-	const router = useRouter();
 	const [signingOut, setSigningOut] = useState(false);
 
 	async function handleSignOut() {
 		setSigningOut(true);
 		try {
-			await fetch("/api/auth/sign-out", {
+			const response = await fetch("/api/auth/sign-out", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
+				credentials: "same-origin",
+				body: JSON.stringify({}),
 			});
+
+			if (!response.ok) {
+				let errorMessage = "Unable to sign out right now.";
+				try {
+					const payload = (await response.json()) as { message?: string };
+					if (payload?.message) {
+						errorMessage = payload.message;
+					}
+				} catch {
+					// Ignore non-JSON error bodies.
+				}
+				toast.error(errorMessage);
+				setSigningOut(false);
+				return;
+			}
+
 			toast.success("Signed out cleanly.");
-			router.push("/admin/login");
-			router.refresh();
+			window.location.assign("/admin/login");
 		} catch {
 			toast.error("Unable to sign out right now.");
 			setSigningOut(false);

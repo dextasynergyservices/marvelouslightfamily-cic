@@ -18,11 +18,13 @@ const DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
 	day: "numeric",
 	month: "long",
 	year: "numeric",
+	timeZone: "Europe/London",
 });
 
 const TIME_FORMATTER = new Intl.DateTimeFormat("en-GB", {
 	hour: "2-digit",
 	minute: "2-digit",
+	timeZone: "Europe/London",
 });
 
 /** Left `68%` column of `/events/[slug]` featuring breadcrumbs, cover frame, metadata, sanitized HTML, and sensory access notes. */
