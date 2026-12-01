@@ -17,6 +17,7 @@ const EVENT_DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
 	day: "numeric",
 	month: "short",
 	year: "numeric",
+	timeZone: "Europe/London",
 });
 
 /** Left `68%` column of `/programmes/[slug]` with cover frame, highlights grid, sanitized prose, sensory guide, and linked events. */

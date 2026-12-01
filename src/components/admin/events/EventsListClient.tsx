@@ -55,11 +55,13 @@ export function EventsListClient({
 						{row.title}
 					</Link>
 					<p className="text-xs text-ink-muted">
-						{new Date(row.startAt).toLocaleDateString("en-GB", {
-							day: "numeric",
-							month: "short",
-							year: "numeric",
-						})}{" "}
+						<span suppressHydrationWarning>
+							{new Date(row.startAt).toLocaleDateString("en-GB", {
+								day: "numeric",
+								month: "short",
+								year: "numeric",
+							})}
+						</span>{" "}
 						· {row.venueName}
 					</p>
 				</div>

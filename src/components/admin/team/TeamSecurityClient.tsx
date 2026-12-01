@@ -328,7 +328,7 @@ export function TeamSecurityClient({
 			header: "Timestamp",
 			accessor: (row) => row.createdAt,
 			renderCell: (row) => (
-				<span className="text-xs text-ink-muted">
+				<span className="text-xs text-ink-muted" suppressHydrationWarning>
 					{new Date(row.createdAt).toLocaleString("en-GB")}
 				</span>
 			),

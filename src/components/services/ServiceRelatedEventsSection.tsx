@@ -16,6 +16,7 @@ const DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
 	day: "numeric",
 	month: "short",
 	year: "numeric",
+	timeZone: "Europe/London",
 });
 
 /** Displays upcoming published events connected to the viewed Service. */
