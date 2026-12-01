@@ -10,6 +10,7 @@ import {
 	AdminRowActionsMenu,
 } from "@/components/admin/AdminRowActionsMenu";
 import type { Service } from "@/db/schema/content";
+import { readJsonSafe } from "@/lib/admin/http";
 import type { AdminRole } from "@/lib/security/auth-guard";
 import { ServiceEditorModal } from "./ServiceEditorModal";
 
@@ -26,15 +27,19 @@ export function ServicesManagerClient({
 	const [modalOpen, setModalOpen] = useState(false);
 
 	async function handleDelete(item: Service) {
-		const res = await fetch(`/api/admin/services/${item.id}`, { method: "DELETE" });
-		const json = (await res.json()) as { ok?: boolean; error?: string };
-		if (!res.ok || !json.ok) {
-			toast.error(json.error ?? "Unable to delete service.");
-			return;
+		try {
+			const res = await fetch(`/api/admin/services/${item.id}`, { method: "DELETE" });
+			const json = await readJsonSafe<{ ok?: boolean; error?: string }>(res);
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Unable to delete service.");
+				return;
+			}
+			setServicesList((prev) => prev.filter((row) => row.id !== item.id));
+			toast.success(`Deleted "${item.title}".`);
+			router.refresh();
+		} catch {
+			toast.error("Network error while deleting service.");
 		}
-		setServicesList((prev) => prev.filter((row) => row.id !== item.id));
-		toast.success(`Deleted "${item.title}".`);
-		router.refresh();
 	}
 
 	const columns: AdminDataTableColumn<Service>[] = [

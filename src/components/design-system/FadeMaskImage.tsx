@@ -38,7 +38,8 @@ export function FadeMaskImage({
 					src={src}
 					alt={alt}
 					fill
-					priority={priority}
+					preload={priority}
+					loading={priority ? "eager" : undefined}
 					sizes={sizes}
 					className="object-cover"
 				/>

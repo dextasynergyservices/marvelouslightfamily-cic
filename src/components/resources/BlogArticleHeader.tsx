@@ -75,7 +75,8 @@ export function BlogArticleHeader({ post }: { post: ResolvedBlogPost }) {
 							src={post.coverImageUrl}
 							alt={post.coverImageAlt ?? post.title}
 							fill
-							priority
+							preload
+							loading="eager"
 							sizes="(max-width: 840px) 100vw, 800px"
 							className="object-cover"
 						/>

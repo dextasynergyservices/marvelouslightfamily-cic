@@ -47,9 +47,12 @@ export function CreateProgrammeModal({ open, onClose }: { open: boolean; onClose
 					status: "draft",
 				}),
 			});
-			const json = (await res.json()) as { programme?: { id: string }; error?: string };
-			if (!res.ok || !json.programme) {
-				toast.error(json.error ?? "Unable to create programme.");
+			const json = (await res.json().catch(() => null)) as {
+				programme?: { id: string };
+				error?: string;
+			} | null;
+			if (!res.ok || !json?.programme) {
+				toast.error(json?.error ?? "Unable to create programme.");
 				return;
 			}
 			toast.success("Programme draft created. Opening workspace...");

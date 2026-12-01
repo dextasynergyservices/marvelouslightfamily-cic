@@ -46,7 +46,8 @@ export function AdminSidebar({ role, onNavigate }: { role: AdminRole; onNavigate
 						alt="Marvellous Light Family CIC"
 						width={170}
 						height={52}
-						priority
+						preload
+						loading="eager"
 						className="h-11 w-auto object-contain"
 					/>
 				</Link>

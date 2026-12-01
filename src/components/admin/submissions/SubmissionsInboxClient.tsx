@@ -14,6 +14,7 @@ import {
 	ADMIN_TEXTAREA_CLASS,
 } from "@/components/admin/SectionEditors/EditorPrimitives";
 import type { ContactSubmission } from "@/db/schema/events";
+import { readJsonSafe } from "@/lib/admin/http";
 import type { AdminRole } from "@/lib/security/auth-guard";
 import { cn } from "@/lib/utils";
 
@@ -42,29 +43,39 @@ export function SubmissionsInboxClient({
 	}
 
 	async function quickUpdateStatus(row: SubmissionRow, status: SubmissionRow["status"]) {
-		const res = await fetch(`/api/admin/submissions/${row.id}`, {
-			method: "PATCH",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ status, staffNotes: row.staffNotes }),
-		});
-		if (!res.ok) {
-			toast.error("Unable to update submission.");
-			return;
+		try {
+			const res = await fetch(`/api/admin/submissions/${row.id}`, {
+				method: "PATCH",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ status, staffNotes: row.staffNotes }),
+			});
+			const json = await readJsonSafe<{ error?: string }>(res);
+			if (!res.ok) {
+				toast.error(json?.error ?? "Unable to update submission.");
+				return;
+			}
+			setRows((prev) => prev.map((item) => (item.id === row.id ? { ...item, status } : item)));
+			toast.success(`Submission marked ${status.replace("_", " ")}.`);
+			router.refresh();
+		} catch {
+			toast.error("Network error while updating submission.");
 		}
-		setRows((prev) => prev.map((item) => (item.id === row.id ? { ...item, status } : item)));
-		toast.success(`Submission marked ${status.replace("_", " ")}.`);
-		router.refresh();
 	}
 
 	async function handleDelete(row: SubmissionRow) {
-		const res = await fetch(`/api/admin/submissions/${row.id}`, { method: "DELETE" });
-		if (!res.ok) {
-			toast.error("Unable to delete submission.");
-			return;
+		try {
+			const res = await fetch(`/api/admin/submissions/${row.id}`, { method: "DELETE" });
+			const json = await readJsonSafe<{ error?: string }>(res);
+			if (!res.ok) {
+				toast.error(json?.error ?? "Unable to delete submission.");
+				return;
+			}
+			setRows((prev) => prev.filter((item) => item.id !== row.id));
+			toast.success("Submission deleted.");
+			router.refresh();
+		} catch {
+			toast.error("Network error while deleting submission.");
 		}
-		setRows((prev) => prev.filter((item) => item.id !== row.id));
-		toast.success("Submission deleted.");
-		router.refresh();
 	}
 
 	async function handleSaveModal(e: FormEvent) {
@@ -79,8 +90,9 @@ export function SubmissionsInboxClient({
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ status: statusInput, staffNotes: notesInput || null }),
 			});
+			const json = await readJsonSafe<{ error?: string }>(res);
 			if (!res.ok) {
-				toast.error("Unable to save notes.");
+				toast.error(json?.error ?? "Unable to save notes.");
 				return;
 			}
 			setRows((prev) =>
@@ -93,6 +105,8 @@ export function SubmissionsInboxClient({
 			setSelected(null);
 			toast.success("Submission updated.");
 			router.refresh();
+		} catch {
+			toast.error("Network error while saving notes.");
 		} finally {
 			setSaving(false);
 		}

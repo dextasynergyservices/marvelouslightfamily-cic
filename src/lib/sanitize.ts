@@ -1,5 +1,5 @@
-import DOMPurify from "isomorphic-dompurify";
 import { cacheLife } from "next/cache";
+import sanitizeHtml from "sanitize-html";
 
 const ALLOWED_TAGS = [
 	"p",
@@ -31,33 +31,48 @@ const ALLOWED_TAGS = [
 	"td",
 ];
 
-const ALLOWED_ATTR = ["href", "target", "rel", "src", "alt", "width", "height", "class"];
+const NON_TEXT_TAGS = [
+	"script",
+	"style",
+	"textarea",
+	"option",
+	"noscript",
+	"iframe",
+	"object",
+	"embed",
+];
 
-const FORBID_TAGS = ["script", "iframe", "object", "embed", "style", "form", "input", "textarea"];
-
-const ALLOWED_URI_REGEXP = /^(?:(?:https?|mailto|tel):|[^a-z]|[a-z+.-]+(?:[^a-z+.-:]|$))/i;
+const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
+	allowedTags: ALLOWED_TAGS,
+	allowedAttributes: {
+		"*": ["class"],
+		a: ["href", "target", "rel", "class"],
+		img: ["src", "alt", "width", "height", "class"],
+	},
+	allowedSchemes: ["http", "https", "mailto", "tel"],
+	allowedSchemesByTag: {
+		img: ["http", "https"],
+	},
+	allowProtocolRelative: false,
+	disallowedTagsMode: "discard",
+	nonTextTags: NON_TEXT_TAGS,
+};
 
 /**
  * Sanitizes Admin-authored rich HTML from TipTap or broadcast editors,
  * stripping `<script>`, `<iframe>`, inline event handlers (`on*`), and unsafe URI schemes.
+ * Uses pure-JS `sanitize-html` so Vercel serverless routes never depend on `jsdom`.
  */
 export function sanitizeRichHtml(dirtyHtml: string): string {
 	if (!dirtyHtml) {
 		return "";
 	}
 
-	return DOMPurify.sanitize(dirtyHtml, {
-		ALLOWED_TAGS,
-		ALLOWED_ATTR,
-		FORBID_TAGS,
-		ALLOW_DATA_ATTR: false,
-		ALLOWED_URI_REGEXP,
-	});
+	return sanitizeHtml(dirtyHtml, SANITIZE_OPTIONS);
 }
 
 /**
- * Cached async wrapper for Server Components under Next.js 16 `cacheComponents: true`
- * so `jsdom` initialization inside `isomorphic-dompurify` runs cleanly inside a cache boundary.
+ * Cached async wrapper for Server Components under Next.js 16 `cacheComponents: true`.
  */
 export async function sanitizeRichHtmlCached(dirtyHtml: string): Promise<string> {
 	"use cache";

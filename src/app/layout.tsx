@@ -20,11 +20,6 @@ export const metadata: Metadata = {
 	},
 	description:
 		"Creating spaces where every child is valued, supported and able to thrive. Inclusive sensory, creative, social and parent support activities in Kingstanding, Birmingham.",
-	icons: {
-		icon: "/images/logo-color.png",
-		shortcut: "/images/logo-color.png",
-		apple: "/images/logo-color.png",
-	},
 };
 
 export default function RootLayout({
@@ -38,7 +33,7 @@ export default function RootLayout({
 				<QueryProvider>
 					<CalmModeProvider>
 						{children}
-						<Toaster position="bottom-right" richColors closeButton />
+						<Toaster position="top-right" richColors closeButton />
 					</CalmModeProvider>
 				</QueryProvider>
 			</body>

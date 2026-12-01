@@ -74,19 +74,23 @@ export function RegistrationsTable({
 	const selectedRecipients = rows.filter((r) => selectedIds.has(r.id));
 
 	async function updateStatus(registrationId: string, status: RegistrationRowItem["status"]) {
-		const res = await fetch(registrationsEndpoint, {
-			method: "PATCH",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ registrationId, status }),
-		});
-		const json = (await res.json()) as { ok?: boolean; error?: string };
-		if (!res.ok || !json.ok) {
-			toast.error(json.error ?? "Unable to update status.");
-			return;
+		try {
+			const res = await fetch(registrationsEndpoint, {
+				method: "PATCH",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ registrationId, status }),
+			});
+			const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Unable to update status.");
+				return;
+			}
+			setRows((prev) => prev.map((row) => (row.id === registrationId ? { ...row, status } : row)));
+			toast.success(`Marked registration as ${status}.`);
+			router.refresh();
+		} catch {
+			toast.error("Network error while updating status.");
 		}
-		setRows((prev) => prev.map((row) => (row.id === registrationId ? { ...row, status } : row)));
-		toast.success(`Marked registration as ${status}.`);
-		router.refresh();
 	}
 
 	function handleExportCsv() {

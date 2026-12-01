@@ -42,7 +42,8 @@ export function BrandWordmark({
 				alt={logoAlt ?? siteName}
 				width={compact ? 220 : 250}
 				height={compact ? 70 : 80}
-				priority
+				preload
+				loading="eager"
 				className={cn("w-auto object-contain", compact ? "h-11 sm:h-12" : "h-14 sm:h-16")}
 			/>
 			<span className="sr-only">{siteName}</span>

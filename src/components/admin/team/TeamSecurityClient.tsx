@@ -68,29 +68,33 @@ export function TeamSecurityClient({
 		patch: { role?: "admin" | "editor"; isActive?: boolean; revokeSessions?: boolean },
 		successMsg: string,
 	) {
-		const res = await fetch(`/api/admin/users/${targetUser.id}`, {
-			method: "PATCH",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(patch),
-		});
-		const json = (await res.json()) as { ok?: boolean; error?: string };
-		if (!res.ok || !json.ok) {
-			toast.error(json.error ?? "Unable to update staff account.");
-			return;
+		try {
+			const res = await fetch(`/api/admin/users/${targetUser.id}`, {
+				method: "PATCH",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(patch),
+			});
+			const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Unable to update staff account.");
+				return;
+			}
+			setUsers((prev) =>
+				prev.map((u) =>
+					u.id === targetUser.id
+						? {
+								...u,
+								role: patch.role ?? u.role,
+								isActive: patch.isActive ?? u.isActive,
+							}
+						: u,
+				),
+			);
+			toast.success(successMsg);
+			router.refresh();
+		} catch {
+			toast.error("Network error while updating staff account.");
 		}
-		setUsers((prev) =>
-			prev.map((u) =>
-				u.id === targetUser.id
-					? {
-							...u,
-							role: patch.role ?? u.role,
-							isActive: patch.isActive ?? u.isActive,
-						}
-					: u,
-			),
-		);
-		toast.success(successMsg);
-		router.refresh();
 	}
 
 	async function handleSendInvite(e: FormEvent) {
@@ -102,7 +106,7 @@ export function TeamSecurityClient({
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ email: inviteEmail.trim(), role: inviteRole }),
 			});
-			const json = (await res.json()) as {
+			const json = (await res.json().catch(() => null)) as {
 				invitation?: {
 					id: string;
 					email: string;
@@ -112,10 +116,10 @@ export function TeamSecurityClient({
 					createdAt: string;
 				};
 				error?: string;
-			};
-			const createdInvite = json.invitation;
+			} | null;
+			const createdInvite = json?.invitation;
 			if (!res.ok || !createdInvite) {
-				toast.error(json.error ?? "Unable to send invitation.");
+				toast.error(json?.error ?? "Unable to send invitation.");
 				return;
 			}
 			setInvites((prev) => [createdInvite, ...prev]);
@@ -124,20 +128,27 @@ export function TeamSecurityClient({
 			setActiveTab("invites");
 			toast.success(`Invitation emailed to ${createdInvite.email}.`);
 			router.refresh();
+		} catch {
+			toast.error("Network error while sending invitation.");
 		} finally {
 			setSendingInvite(false);
 		}
 	}
 
 	async function handleRevokeInvite(invite: StaffInviteRow) {
-		const res = await fetch(`/api/admin/invitations/${invite.id}`, { method: "DELETE" });
-		if (!res.ok) {
-			toast.error("Unable to revoke invitation.");
-			return;
+		try {
+			const res = await fetch(`/api/admin/invitations/${invite.id}`, { method: "DELETE" });
+			const json = (await res.json().catch(() => null)) as { error?: string } | null;
+			if (!res.ok) {
+				toast.error(json?.error ?? "Unable to revoke invitation.");
+				return;
+			}
+			setInvites((prev) => prev.filter((item) => item.id !== invite.id));
+			toast.success(`Revoked invitation for ${invite.email}.`);
+			router.refresh();
+		} catch {
+			toast.error("Network error while revoking invitation.");
 		}
-		setInvites((prev) => prev.filter((item) => item.id !== invite.id));
-		toast.success(`Revoked invitation for ${invite.email}.`);
-		router.refresh();
 	}
 
 	const userColumns: AdminDataTableColumn<StaffAccountRow>[] = [

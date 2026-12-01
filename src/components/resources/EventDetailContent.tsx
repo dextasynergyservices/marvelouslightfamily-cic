@@ -81,7 +81,8 @@ export async function EventDetailContent({ event }: { event: ResolvedEventItem }
 						src={event.coverImageUrl}
 						alt={event.coverImageAlt ?? event.title}
 						fill
-						priority
+						preload
+						loading="eager"
 						sizes="(max-width: 1024px) 100vw, 820px"
 						className="object-cover"
 					/>

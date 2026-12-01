@@ -12,6 +12,7 @@ import {
 import { ADMIN_INPUT_CLASS } from "@/components/admin/SectionEditors/EditorPrimitives";
 import type { BlogCategory, BlogPost } from "@/db/schema/content";
 import { toSlug } from "@/lib/admin/cms-validators";
+import { readJsonSafe } from "@/lib/admin/http";
 import { BlogPostEditorModal } from "./BlogPostEditorModal";
 
 export function BlogManagerClient({
@@ -48,31 +49,37 @@ export function BlogManagerClient({
 					sortOrder: categories.length,
 				}),
 			});
-			const json = (await res.json()) as { category?: BlogCategory; error?: string };
-			const category = json.category;
+			const json = await readJsonSafe<{ category?: BlogCategory; error?: string }>(res);
+			const category = json?.category;
 			if (!res.ok || !category) {
-				toast.error(json.error ?? "Unable to create category.");
+				toast.error(json?.error ?? "Unable to create category.");
 				return;
 			}
 			setCategories((prev) => [...prev, category]);
 			setNewCatName("");
 			toast.success("Blog category added.");
 			router.refresh();
+		} catch {
+			toast.error("Network error while creating category.");
 		} finally {
 			setAddingCat(false);
 		}
 	}
 
 	async function handleDeletePost(post: BlogPost) {
-		const res = await fetch(`/api/admin/blog/${post.id}`, { method: "DELETE" });
-		const json = (await res.json()) as { ok?: boolean; error?: string };
-		if (!res.ok || !json.ok) {
-			toast.error(json.error ?? "Unable to delete article.");
-			return;
+		try {
+			const res = await fetch(`/api/admin/blog/${post.id}`, { method: "DELETE" });
+			const json = await readJsonSafe<{ ok?: boolean; error?: string }>(res);
+			if (!res.ok || !json?.ok) {
+				toast.error(json?.error ?? "Unable to delete article.");
+				return;
+			}
+			setPosts((prev) => prev.filter((item) => item.id !== post.id));
+			toast.success(`Deleted "${post.title}".`);
+			router.refresh();
+		} catch {
+			toast.error("Network error while deleting article.");
 		}
-		setPosts((prev) => prev.filter((item) => item.id !== post.id));
-		toast.success(`Deleted "${post.title}".`);
-		router.refresh();
 	}
 
 	const columns: AdminDataTableColumn<BlogPost>[] = [
