@@ -101,7 +101,7 @@ export interface ResolvedProgrammeItem {
 
 async function getConfirmedEventSeatMap(): Promise<Record<string, number>> {
 	"use cache";
-	cacheLife("minutes");
+	cacheLife("hours");
 	cacheTag(CACHE_TAGS.events);
 
 	if (!hasLiveDatabaseUrl()) {
@@ -125,7 +125,7 @@ async function getConfirmedEventSeatMap(): Promise<Record<string, number>> {
 
 async function getConfirmedProgrammeSeatMap(): Promise<Record<string, number>> {
 	"use cache";
-	cacheLife("minutes");
+	cacheLife("hours");
 	cacheTag(CACHE_TAGS.programmes);
 
 	if (!hasLiveDatabaseUrl()) {

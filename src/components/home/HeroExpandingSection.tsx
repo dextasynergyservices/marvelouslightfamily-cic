@@ -246,15 +246,33 @@ export function HeroExpandingSection({ data }: HeroExpandingSectionProps) {
 					<div className="grid w-full max-w-sm grid-cols-2 gap-x-4 gap-y-3 lg:flex lg:w-auto lg:max-w-none lg:flex-wrap lg:items-center lg:justify-center lg:gap-x-5 lg:gap-y-2.5">
 						{hero.trustPartners.map((partner, index) => {
 							const Icon = PARTNER_ICONS[index % PARTNER_ICONS.length];
+							const hasLogo = Boolean(
+								partner.logoUrl &&
+									(partner.logoUrl.startsWith("/") || partner.logoUrl.startsWith("http")),
+							);
+
 							return (
 								<span
 									key={partner.name}
 									data-hero-ink=""
 									className="inline-flex items-center gap-2 font-medium text-ink"
 								>
-									<span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-white text-brand-teal shadow-2xs">
-										<Icon className="size-3" aria-hidden="true" />
-									</span>
+									{hasLogo && partner.logoUrl ? (
+										<span className="inline-flex shrink-0 items-center rounded-md bg-white/95 px-2 py-0.5 shadow-2xs">
+											<Image
+												src={partner.logoUrl}
+												alt={partner.name}
+												width={96}
+												height={28}
+												unoptimized={partner.logoUrl.startsWith("http")}
+												className="h-6 w-auto max-w-[96px] object-contain"
+											/>
+										</span>
+									) : (
+										<span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-white text-brand-teal shadow-2xs">
+											<Icon className="size-3" aria-hidden="true" />
+										</span>
+									)}
 									<span className="leading-tight">{partner.name}</span>
 								</span>
 							);

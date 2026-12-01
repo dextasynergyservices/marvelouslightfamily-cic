@@ -28,6 +28,7 @@ export const heroExpandingSchema = z.object({
 		z.object({
 			name: z.string().min(1),
 			badgeText: z.string().optional(),
+			logoUrl: z.string().optional(),
 		}),
 	),
 });

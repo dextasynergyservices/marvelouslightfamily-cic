@@ -13,6 +13,7 @@ const RESERVED_SYSTEM_SLUGS = new Set([
 	"events",
 	"programmes",
 	"design-system",
+	"preview",
 	"admin",
 ]);
 

@@ -46,9 +46,11 @@ export const auth = betterAuth({
 		},
 	},
 	session: {
+		expiresIn: 60 * 60 * 24 * 7, // 7 days
+		updateAge: 60 * 60 * 24, // Throttle DB session-expiry writes to at most once every 24h
 		cookieCache: {
 			enabled: true,
-			maxAge: 300,
+			maxAge: 600, // 10-minute signed cookie cache avoids DB reads on admin navigations
 		},
 	},
 	advanced: {
