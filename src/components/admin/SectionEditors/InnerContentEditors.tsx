@@ -462,6 +462,13 @@ export function FounderStoryEditor({
 				defaultFolder="mlfcic/team"
 				onChangeUrl={(portraitUrl) => onChange({ ...data, portraitUrl })}
 				onChangeAlt={(portraitAlt) => onChange({ ...data, portraitAlt })}
+				onSelectAsset={(asset) =>
+					onChange({
+						...data,
+						portraitUrl: asset.secureUrl,
+						portraitAlt: asset.secureUrl ? asset.altText || data.portraitAlt : data.portraitAlt,
+					})
+				}
 			/>
 			<TextInput
 				label="Credentials Label"

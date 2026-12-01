@@ -118,6 +118,15 @@ export function MediaLibraryClient({ initialAssets }: { initialAssets: MediaAsse
 										sizes="300px"
 										className="object-cover"
 									/>
+								) : item.resourceType === "video" ? (
+									<video
+										src={item.secureUrl}
+										muted
+										playsInline
+										controls
+										preload="metadata"
+										className="size-full object-cover"
+									/>
 								) : (
 									<div className="flex size-full items-center justify-center text-xs font-semibold text-brand-navy uppercase">
 										{item.resourceType}

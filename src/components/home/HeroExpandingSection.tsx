@@ -285,9 +285,12 @@ export function HeroExpandingSection({ data }: HeroExpandingSectionProps) {
 }
 
 function HeroMediaSurface({ media }: { media: HeroExpandingContent["media"] }) {
-	const hasRemoteUrl = media.url.startsWith("https://");
+	const hasRemoteUrl = media.url.startsWith("https://") || media.url.startsWith("/");
+	const looksLikeVideo = /\/video\/upload\/|\.(mp4|webm|mov|m4v)(?:$|\?)/i.test(media.url);
+	const looksLikeImage = /\.(png|jpe?g|webp|gif|avif)(?:$|\?)|\/image\/upload\//i.test(media.url);
+	const resolvedKind = looksLikeVideo ? "video" : looksLikeImage ? "image" : media.kind;
 
-	if (hasRemoteUrl && media.kind === "video") {
+	if (hasRemoteUrl && resolvedKind === "video") {
 		return (
 			<video
 				src={media.url}
@@ -301,7 +304,7 @@ function HeroMediaSurface({ media }: { media: HeroExpandingContent["media"] }) {
 		);
 	}
 
-	if (hasRemoteUrl && media.kind === "image") {
+	if (hasRemoteUrl && resolvedKind === "image") {
 		return (
 			<Image
 				src={media.url}
