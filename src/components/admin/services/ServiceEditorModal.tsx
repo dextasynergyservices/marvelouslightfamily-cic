@@ -14,6 +14,7 @@ import {
 } from "@/components/admin/SectionEditors/EditorPrimitives";
 import type { Service } from "@/db/schema/content";
 import { toSlug } from "@/lib/admin/cms-validators";
+import { INITIAL_VACANCY, SEND_SERVICE_SLUG, type Vacancy } from "@/lib/send-vacancy";
 
 export interface ServiceFormState {
 	id?: string;
@@ -106,6 +107,16 @@ export function ServiceEditorModal({
 	const [slugTouched, setSlugTouched] = useState(Boolean(initialService));
 	const [saving, setSaving] = useState(false);
 
+	const vacancy = form.detailSectionsJson.vacancy ?? {
+		...INITIAL_VACANCY,
+		status: "draft" as const,
+	};
+	function updateVacancy(change: Partial<Vacancy>) {
+		setForm((prev) => ({
+			...prev,
+			detailSectionsJson: { ...prev.detailSectionsJson, vacancy: { ...vacancy, ...change } },
+		}));
+	}
 	if (!open) {
 		return null;
 	}
@@ -251,6 +262,43 @@ export function ServiceEditorModal({
 						value={form.shortDescription}
 						onChange={(shortDescription) => setForm((prev) => ({ ...prev, shortDescription }))}
 					/>
+					{form.slug === SEND_SERVICE_SLUG && (
+						<fieldset className="space-y-3 rounded-2xl border border-ink/10 p-4">
+							<legend className="px-2 font-medium">Work With Us</legend>
+							<label className="block text-sm">
+								Vacancy status
+								<select
+									className={ADMIN_INPUT_CLASS}
+									value={vacancy.status}
+									onChange={(e) => updateVacancy({ status: e.target.value as Vacancy["status"] })}
+								>
+									<option value="draft">Draft</option>
+									<option value="open">Open</option>
+									<option value="closed">Closed</option>
+								</select>
+							</label>
+							<TextInput
+								label="Role title"
+								value={vacancy.title}
+								onChange={(title) => updateVacancy({ title })}
+							/>
+							<TextAreaInput
+								label="Role summary (optional)"
+								value={vacancy.summary}
+								onChange={(summary) => updateVacancy({ summary })}
+							/>
+							<TextInput
+								label="Application email"
+								value={vacancy.email}
+								onChange={(email) => updateVacancy({ email })}
+							/>
+							<TextInput
+								label="Application subject"
+								value={vacancy.subject}
+								onChange={(subject) => updateVacancy({ subject })}
+							/>
+						</fieldset>
+					)}
 
 					<TextAreaInput
 						label="Detail Hero Headline"

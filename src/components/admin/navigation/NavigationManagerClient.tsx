@@ -11,6 +11,8 @@ import type {
 	NavItem,
 } from "@/db/schema/cms";
 
+import { WORK_WITH_US_HREF } from "@/lib/send-vacancy";
+
 export interface NavigationManagerInitialData {
 	headerItems: NavItem[];
 	ctaLabel: string;
@@ -29,6 +31,26 @@ export function NavigationManagerClient({ initial }: { initial: NavigationManage
 	const [form, setForm] = useState(initial);
 	const [saving, setSaving] = useState(false);
 
+	const vacancyColumn = form.footerColumns.find((column) =>
+		column.links.some((link) => link.href === WORK_WITH_US_HREF),
+	);
+	const vacancyLink = vacancyColumn?.links.find((link) => link.href === WORK_WITH_US_HREF);
+	function updateFooterVacancy(
+		change: Partial<Pick<FooterColumn["links"][number], "label" | "isVisible">>,
+		position?: number,
+	) {
+		setForm((prev) => ({
+			...prev,
+			footerColumns: prev.footerColumns.map((column) => {
+				const index = column.links.findIndex((link) => link.href === WORK_WITH_US_HREF);
+				if (index < 0) return column;
+				const links = [...column.links];
+				const [link] = links.splice(index, 1);
+				links.splice(position ?? index, 0, { ...link, ...change });
+				return { ...column, links };
+			}),
+		}));
+	}
 	async function handleSave(e: FormEvent) {
 		e.preventDefault();
 		setSaving(true);
@@ -223,6 +245,43 @@ export function NavigationManagerClient({ initial }: { initial: NavigationManage
 				</div>
 			</section>
 
+			{vacancyColumn && vacancyLink && (
+				<section className="space-y-4 rounded-[24px] bg-white p-6 shadow-2xs sm:p-8">
+					<h2 className="text-xl font-normal text-ink">Work With Us footer link</h2>
+					<label className="block text-sm">
+						Link text
+						<input
+							className={INPUT_CLASS}
+							value={vacancyLink.label}
+							maxLength={60}
+							required
+							onChange={(e) => updateFooterVacancy({ label: e.target.value })}
+						/>
+					</label>
+					<label className="block text-sm">
+						Position in {vacancyColumn.heading}
+						<select
+							className={INPUT_CLASS}
+							value={vacancyColumn.links.indexOf(vacancyLink)}
+							onChange={(e) => updateFooterVacancy({}, Number(e.target.value))}
+						>
+							{vacancyColumn.links.map((link, index) => (
+								<option key={link.href} value={index}>
+									{index + 1}
+								</option>
+							))}
+						</select>
+					</label>
+					<label className="flex items-center gap-2 text-sm">
+						<input
+							type="checkbox"
+							checked={vacancyLink.isVisible !== false}
+							onChange={(e) => updateFooterVacancy({ isVisible: e.target.checked })}
+						/>
+						Show link in footer
+					</label>
+				</section>
+			)}
 			<div className="sticky bottom-3 z-20 flex justify-end">
 				<div className="rounded-full bg-white/90 p-1.5 shadow-lg ring-1 ring-ink/10 backdrop-blur-md">
 					<button

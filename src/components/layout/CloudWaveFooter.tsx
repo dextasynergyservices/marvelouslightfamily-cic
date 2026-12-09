@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import type { FooterColumn } from "@/db/schema/cms";
+import { WORK_WITH_US_HREF } from "@/lib/send-vacancy";
 import { BrandWordmark } from "./BrandWordmark";
 import { CopyrightYear } from "./CopyrightYear";
 import { FooterCtaBanner } from "./FooterCtaBanner";
@@ -106,16 +107,19 @@ export function CloudWaveFooter({
 							<div key={column.id} className="min-w-0">
 								<h3 className="text-xs font-normal text-ink/45 sm:text-sm">{column.heading}:</h3>
 								<ul className="mt-3 space-y-2">
-									{column.links.map((link) => (
-										<li key={`${column.id}-${link.href}`}>
-											<Link
-												href={link.href}
-												className="block text-xs font-normal text-ink transition-colors hover:text-brand-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky sm:text-sm"
-											>
-												{link.label}
-											</Link>
-										</li>
-									))}
+									{column.links.map((link) => {
+										const FooterLink = link.href === WORK_WITH_US_HREF ? "a" : Link;
+										return (
+											<li key={`${column.id}-${link.href}`}>
+												<FooterLink
+													href={link.href}
+													className="block text-xs font-normal text-ink transition-colors hover:text-brand-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky sm:text-sm"
+												>
+													{link.label}
+												</FooterLink>
+											</li>
+										);
+									})}
 									{colIndex === 2 && !hasSafeguarding ? (
 										<li>
 											<Link

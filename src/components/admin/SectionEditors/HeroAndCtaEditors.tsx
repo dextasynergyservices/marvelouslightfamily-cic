@@ -1,6 +1,7 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
+import { DEFAULT_HIRING_LABEL } from "@/lib/send-vacancy";
 import type { PageSectionContent } from "@/lib/validators/sections";
 import {
 	AccentPhraseField,
@@ -16,6 +17,7 @@ type HeroExpandingData = Extract<PageSectionContent, { sectionType: "hero_expand
 type AboutHeroData = Extract<PageSectionContent, { sectionType: "about_hero" }>;
 type CtaBannerData = Extract<PageSectionContent, { sectionType: "cta_banner" }>;
 type ContactSplitData = Extract<PageSectionContent, { sectionType: "contact_split" }>;
+
 type ServicesTrackData = Extract<PageSectionContent, { sectionType: "services_track" }>;
 
 export function HeroExpandingEditor({
@@ -375,6 +377,19 @@ export function ServicesTrackEditor({
 				rows={2}
 				value={data.subtitle ?? ""}
 				onChange={(val) => onChange({ ...data, subtitle: val || undefined })}
+			/>
+			<label className="flex items-center gap-2 text-sm">
+				<input
+					type="checkbox"
+					checked={data.showHiringLink ?? true}
+					onChange={(e) => onChange({ ...data, showHiringLink: e.target.checked })}
+				/>
+				Show hiring link above the Home headline when the SEND vacancy is open
+			</label>
+			<TextInput
+				label="Hiring link text"
+				value={data.hiringLabel ?? DEFAULT_HIRING_LABEL}
+				onChange={(hiringLabel) => onChange({ ...data, hiringLabel })}
 			/>
 			<CtaLinkFields
 				label="Optional Track CTA"

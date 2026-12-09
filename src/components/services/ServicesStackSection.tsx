@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AboutReveal } from "@/components/about/AboutReveal";
 import { AccentHeadline, PillButton } from "@/components/design-system";
 import type { ResolvedServiceItem } from "@/lib/queries/page-data";
+import { SEND_SERVICE_SLUG, WORK_WITH_US_HREF } from "@/lib/send-vacancy";
 
 /**
  * Roveia-matched dark section ("Built For Every Stage"):
@@ -11,6 +12,7 @@ import type { ResolvedServiceItem } from "@/lib/queries/page-data";
  * spotlighting `SEND Support Staff`.
  */
 export function ServicesStackSection({ services }: { services: ResolvedServiceItem[] }) {
+	const sendService = services.find((service) => service.slug === SEND_SERVICE_SLUG);
 	return (
 		<section className="px-3 py-2 sm:px-4">
 			<AboutReveal>
@@ -118,57 +120,66 @@ export function ServicesStackSection({ services }: { services: ResolvedServiceIt
 								</div>
 							</article>
 
-							<article className="flex flex-col justify-between rounded-[24px] bg-white p-7 text-ink ring-2 ring-brand-sky sm:p-8">
-								<div>
-									<div className="flex flex-wrap items-center justify-between gap-2">
-										<h3 className="text-3xl font-light text-ink">SEND Support Staff</h3>
-										<span className="rounded-full bg-brand-sky/15 px-3 py-1 text-xs font-semibold text-brand-navy">
-											Homes, Schools &amp; Nurseries
-										</span>
-									</div>
-									<p className="mt-2 text-sm leading-relaxed text-ink-muted">
-										Recruited, employed and trained non-clinical SEND support workers tailored to
-										children and young people with additional needs.
-									</p>
-
-									<ul className="mt-6 space-y-3 border-t border-ink/10 pt-6 text-sm text-ink/85">
-										<li className="flex items-start gap-2.5">
-											<CheckCircle2
-												className="mt-0.5 size-4 shrink-0 text-brand-teal"
-												aria-hidden="true"
-											/>
-											<span>Supervision, companionship &amp; play facilitation</span>
-										</li>
-										<li className="flex items-start gap-2.5">
-											<CheckCircle2
-												className="mt-0.5 size-4 shrink-0 text-brand-teal"
-												aria-hidden="true"
-											/>
-											<span>Learning activities &amp; social development support</span>
-										</li>
-										<li className="flex items-start gap-2.5">
-											<CheckCircle2
-												className="mt-0.5 size-4 shrink-0 text-brand-teal"
-												aria-hidden="true"
-											/>
-											<span>
-												Flexible placement across homes, schools, nurseries &amp; community settings
+							{sendService && (
+								<article className="flex flex-col justify-between rounded-[24px] bg-white p-7 text-ink ring-2 ring-brand-sky sm:p-8">
+									<div>
+										<div className="flex flex-wrap items-center justify-between gap-2">
+											<h3 className="text-3xl font-light text-ink">SEND Support Staff</h3>
+											<span className="rounded-full bg-brand-sky/15 px-3 py-1 text-xs font-semibold text-brand-navy">
+												Homes, Schools &amp; Nurseries
 											</span>
-										</li>
-									</ul>
-								</div>
+										</div>
+										<p className="mt-2 text-sm leading-relaxed text-ink-muted">
+											{sendService.shortDescription}
+										</p>
+										{sendService.detailSectionsJson?.vacancy?.status === "open" && (
+											<a
+												href={WORK_WITH_US_HREF}
+												className="mt-3 inline-block font-medium text-brand-navy underline underline-offset-4"
+											>
+												Work With Us
+											</a>
+										)}
+										<ul className="mt-6 space-y-3 border-t border-ink/10 pt-6 text-sm text-ink/85">
+											<li className="flex items-start gap-2.5">
+												<CheckCircle2
+													className="mt-0.5 size-4 shrink-0 text-brand-teal"
+													aria-hidden="true"
+												/>
+												<span>Supervision, companionship &amp; play facilitation</span>
+											</li>
+											<li className="flex items-start gap-2.5">
+												<CheckCircle2
+													className="mt-0.5 size-4 shrink-0 text-brand-teal"
+													aria-hidden="true"
+												/>
+												<span>Learning activities &amp; social development support</span>
+											</li>
+											<li className="flex items-start gap-2.5">
+												<CheckCircle2
+													className="mt-0.5 size-4 shrink-0 text-brand-teal"
+													aria-hidden="true"
+												/>
+												<span>
+													Flexible placement across homes, schools, nurseries &amp; community
+													settings
+												</span>
+											</li>
+										</ul>
+									</div>
 
-								<div className="mt-8">
-									<PillButton
-										href="/services/send-support-staff"
-										variant="primary"
-										size="md"
-										showArrow
-									>
-										Explore SEND Support Staff
-									</PillButton>
-								</div>
-							</article>
+									<div className="mt-8">
+										<PillButton
+											href="/services/send-support-staff"
+											variant="primary"
+											size="md"
+											showArrow
+										>
+											Explore SEND Support Staff
+										</PillButton>
+									</div>
+								</article>
+							)}
 
 							<article className="flex flex-col justify-between rounded-[24px] border border-white/10 bg-[#14171F] p-7 sm:p-8">
 								<div>

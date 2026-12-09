@@ -16,6 +16,7 @@ import type {
 	ServiceDetailSection,
 } from "@/db/schema/content";
 import type { FieldValidationRules } from "@/db/schema/events";
+import { INITIAL_VACANCY, WORK_WITH_US_HREF } from "@/lib/send-vacancy";
 import type { PageSectionContent } from "@/lib/validators/sections";
 
 export const SEED_SITE_SETTINGS: {
@@ -215,6 +216,7 @@ export const SEED_NAVIGATION: {
 				id: "col-explore",
 				heading: "Resources & About",
 				links: [
+					{ label: "Work With Us", href: WORK_WITH_US_HREF },
 					{ label: "About Us", href: "/about" },
 					{ label: "Blog", href: "/blog" },
 					{ label: "Events", href: "/events" },
@@ -597,6 +599,7 @@ export const SEED_SERVICES: SeedServiceItem[] = [
 			"Homes, schools & nurseries",
 		],
 		detailSectionsJson: {
+			vacancy: INITIAL_VACANCY,
 			eyebrow: "What's Included",
 			heading: "Non-clinical support tailored to children and young people with additional needs",
 			items: [

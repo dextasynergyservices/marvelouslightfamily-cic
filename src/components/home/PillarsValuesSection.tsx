@@ -81,9 +81,9 @@ export function PillarsValuesSection({ data }: { data: PillarsValuesContent }) {
 							videoMode="card"
 							fill
 							sizes="(max-width: 1024px) 100vw, 1320px"
-							className="object-cover opacity-35 transition-opacity duration-500"
+							className="object-cover"
 						/>
-						<div className="absolute inset-0 bg-gradient-to-r from-[#001845]/95 via-[#001845]/82 to-[#001845]/72" />
+						<div className="absolute inset-0 bg-linear-to-r from-[#001845]/95 via-[#001845]/75 via-60% to-[#001845]/55 lg:to-[#001845]/15" />
 					</div>
 				) : null}
 				<div

@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Compass, HeartHandshake, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import Image from "next/image";
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import type { z } from "zod";
 import { AccentHeadline, PillButton, SmartMedia } from "@/components/design-system";
 import { useCalmMode } from "@/components/providers/CalmModeProvider";
@@ -47,13 +47,14 @@ const PARTNER_ICONS = [HeartHandshake, Compass, ShieldCheck, Users] as const;
 
 export interface HeroExpandingSectionProps {
 	data?: HeroExpandingContent;
+	hiringLink?: ReactNode;
 }
 
 /**
  * Roveia-matched full-width framed Hero (`16px` white outer gutters) with desktop
  * scroll-expanding media and mobile clean vertical stack, driven dynamically by CMS data.
  */
-export function HeroExpandingSection({ data }: HeroExpandingSectionProps) {
+export function HeroExpandingSection({ data, hiringLink }: HeroExpandingSectionProps) {
 	const hero = data ?? DEFAULT_HERO_DATA;
 	const trackRef = useRef<HTMLElement>(null);
 	const heroCardRef = useRef<HTMLDivElement>(null);
@@ -184,6 +185,7 @@ export function HeroExpandingSection({ data }: HeroExpandingSectionProps) {
 
 				{/* Tier 1: Centered Display Headline */}
 				<div className="relative z-10 mx-auto w-full max-w-[1160px] text-center">
+					{hiringLink && <div className="mb-4">{hiringLink}</div>}
 					<AccentHeadline
 						as="h1"
 						size="display"
