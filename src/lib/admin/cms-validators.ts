@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { vacancySchema } from "@/lib/send-vacancy";
+
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FIELD_KEY_REGEX = /^[a-z][a-z0-9_]{0,63}$/;
 
@@ -39,6 +41,7 @@ export const serviceInputSchema = z.object({
 	iconName: z.string().trim().min(1).max(60).default("Heart"),
 	activityPillsJson: z.array(z.string().trim().min(1)).default([]),
 	detailSectionsJson: z.object({
+		vacancy: vacancySchema.optional(),
 		eyebrow: z.string().trim().min(1).default("What's Included"),
 		heading: z.string().trim().min(1).default("How this service supports your family"),
 		items: z

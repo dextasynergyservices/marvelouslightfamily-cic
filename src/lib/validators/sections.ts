@@ -79,6 +79,8 @@ export const featuredDeckSchema = z.object({
 
 export const servicesTrackSchema = z.object({
 	sectionType: z.literal("services_track"),
+	hiringLabel: z.string().trim().min(1).max(160).optional(),
+	showHiringLink: z.boolean().optional(),
 	eyebrow: z.string().min(1),
 	subtitle: z.string().optional(),
 	cta: ctaLinkSchema.optional(),

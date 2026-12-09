@@ -91,6 +91,7 @@ export const updateNavigationSchema = z.object({
 			heading: z.string().trim().min(1).max(60),
 			links: z.array(
 				z.object({
+					isVisible: z.boolean().optional(),
 					label: z.string().trim().min(1).max(60),
 					href: z.string().trim().min(1).max(200),
 				}),

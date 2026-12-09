@@ -15,6 +15,7 @@ import type { servicesTrackSchema } from "@/lib/validators/sections";
 export type ServicesTrackContent = z.infer<typeof servicesTrackSchema>;
 
 export interface HomeServiceCardItem {
+	hiring?: boolean;
 	id: string;
 	slug: string;
 	title: string;

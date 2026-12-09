@@ -7,7 +7,9 @@ import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceIncludedSection } from "@/components/services/ServiceIncludedSection";
 import { ServiceProcessStepsSection } from "@/components/services/ServiceProcessStepsSection";
 import { ServiceRelatedEventsSection } from "@/components/services/ServiceRelatedEventsSection";
+import { VacancySection } from "@/components/services/VacancySection";
 import { resolveAllPublishedServices, resolveServiceDetailBySlug } from "@/lib/queries/page-data";
+import { SEND_SERVICE_SLUG } from "@/lib/send-vacancy";
 
 export async function generateStaticParams() {
 	const services = await resolveAllPublishedServices();
@@ -55,6 +57,9 @@ async function ServiceDetailContent({ params }: { params: Promise<{ slug: string
 	return (
 		<div className="space-y-2">
 			<ServiceDetailHeroSection service={result.service} />
+			{result.service.slug === SEND_SERVICE_SLUG && (
+				<VacancySection vacancy={result.service.detailSectionsJson?.vacancy} />
+			)}
 			<ServiceIncludedSection service={result.service} />
 			<ServiceProcessStepsSection
 				serviceTitle={result.service.title}

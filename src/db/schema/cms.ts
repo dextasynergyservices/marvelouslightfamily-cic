@@ -83,7 +83,7 @@ export interface MegamenuHeaderConfig {
 export interface FooterColumn {
 	id: string;
 	heading: string;
-	links: { label: string; href: string }[];
+	links: { label: string; href: string; isVisible?: boolean }[];
 }
 
 export const siteSettings = pgTable("site_settings", {

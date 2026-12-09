@@ -1,5 +1,7 @@
 import type { RenderablePageSection } from "@/components/home/HomeSectionsRenderer";
+import { hasLiveDatabaseUrl } from "@/db";
 import { SEED_EVENTS, SEED_PAGES, SEED_SERVICES } from "@/db/seed-data";
+import { SEND_SERVICE_SLUG, type Vacancy } from "@/lib/send-vacancy";
 import {
 	getPublishedEvents,
 	getPublishedPageWithSections,
@@ -66,6 +68,7 @@ export interface ResolvedServiceItem {
 	cardImageUrl: string | null;
 	activityPillsJson: string[];
 	detailSectionsJson: {
+		vacancy?: Vacancy;
 		eyebrow?: string;
 		heading?: string;
 		items?: { title: string; description: string; iconName?: string }[];
@@ -77,10 +80,23 @@ export interface ResolvedServiceItem {
 	seoDescription: string | null;
 }
 
+export function homeServiceCard(service: ResolvedServiceItem) {
+	const { id, slug, title, shortDescription, iconName, activityPillsJson } = service;
+	return {
+		id,
+		slug,
+		title,
+		shortDescription,
+		iconName,
+		activityPillsJson,
+		hiring: slug === SEND_SERVICE_SLUG && service.detailSectionsJson?.vacancy?.status === "open",
+	};
+}
+
 /** Loads all published services cleanly with CI seed fallback. */
 export async function resolveAllPublishedServices(): Promise<ResolvedServiceItem[]> {
 	const rows = await getPublishedServices();
-	if (rows.length > 0) {
+	if (rows.length > 0 || hasLiveDatabaseUrl()) {
 		return rows;
 	}
 
@@ -108,6 +124,7 @@ export async function resolveServiceDetailBySlug(slug: string) {
 	const service: ResolvedServiceItem | null =
 		liveService ??
 		(() => {
+			if (hasLiveDatabaseUrl()) return null;
 			const seeded = SEED_SERVICES.find((item) => item.slug === slug);
 			if (!seeded) {
 				return null;
