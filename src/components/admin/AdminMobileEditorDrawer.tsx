@@ -93,6 +93,16 @@ export function AdminMobileEditorDrawer({
 
 	useEffect(() => {
 		if (!open) return;
+		const desktop = window.matchMedia("(min-width: 64rem)");
+		if (desktop.matches) {
+			onClose();
+			return;
+		}
+
+		function handleBreakpointChange(event: MediaQueryListEvent) {
+			if (event.matches) onClose();
+		}
+
 		const previousOverflow = document.body.style.overflow;
 		document.body.style.overflow = "hidden";
 
@@ -103,9 +113,11 @@ export function AdminMobileEditorDrawer({
 		}
 
 		window.addEventListener("keydown", handleKeyDown);
+		desktop.addEventListener("change", handleBreakpointChange);
 		return () => {
 			document.body.style.overflow = previousOverflow;
 			window.removeEventListener("keydown", handleKeyDown);
+			desktop.removeEventListener("change", handleBreakpointChange);
 		};
 	}, [open, onClose]);
 
@@ -387,7 +399,7 @@ export function AdminMobileEditorDrawer({
 					onTouchMove={handleBodyTouchMove}
 					onTouchEnd={handleBodyTouchEnd}
 					onTouchCancel={handleBodyTouchCancel}
-					className="flex-1 overflow-y-auto overscroll-contain p-5 pb-10"
+					className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 pb-10"
 				>
 					{children}
 				</div>

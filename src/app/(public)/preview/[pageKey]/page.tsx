@@ -12,7 +12,7 @@ import {
 } from "@/components/home/HomeSectionsRenderer";
 import { SEED_SITE_SETTINGS } from "@/db/seed-data";
 import { getAdminPageStudioBySlug } from "@/lib/admin/pages";
-import { resolveAllPublishedServices } from "@/lib/queries/page-data";
+import { homeServiceCard, resolveAllPublishedServices } from "@/lib/queries/page-data";
 import { getSiteSettings } from "@/lib/queries/public";
 import { AuthGuardError, requireAdminSession } from "@/lib/security/auth-guard";
 import { contactSplitSchema } from "@/lib/validators/sections";
@@ -130,7 +130,11 @@ async function DraftPreviewContent({ params }: { params: Promise<{ pageKey: stri
 			) : null}
 
 			{homeEligible.length > 0 ? (
-				<HomeSectionsRenderer sections={homeEligible} services={services} />
+				<HomeSectionsRenderer
+					isHome={pageKey === "home"}
+					sections={homeEligible}
+					services={services.map(homeServiceCard)}
+				/>
 			) : null}
 
 			{innerEligible.length > 0 ? <AboutSectionsRenderer sections={innerEligible} /> : null}

@@ -8,9 +8,11 @@ import {
 	timestamp,
 	uuid,
 } from "drizzle-orm/pg-core";
+import type { Vacancy } from "@/lib/send-vacancy";
 import { pageStatusEnum } from "./cms";
 
 export interface ServiceDetailSection {
+	vacancy?: Vacancy;
 	eyebrow: string;
 	heading: string;
 	items: {

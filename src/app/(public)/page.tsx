@@ -3,9 +3,9 @@ import {
 	HomeSectionsRenderer,
 	type RenderablePageSection,
 } from "@/components/home/HomeSectionsRenderer";
-import type { HomeServiceCardItem } from "@/components/home/ServicesTrackSection";
-import { SEED_PAGES, SEED_SERVICES } from "@/db/seed-data";
-import { getPublishedPageWithSections, getPublishedServices } from "@/lib/queries/public";
+import { SEED_PAGES } from "@/db/seed-data";
+import { homeServiceCard, resolveAllPublishedServices } from "@/lib/queries/page-data";
+import { getPublishedPageWithSections } from "@/lib/queries/public";
 
 const FALLBACK_HOME_PAGE = SEED_PAGES.find((page) => page.slug === "home");
 
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
 	const [homeData, serviceRows] = await Promise.all([
 		getPublishedPageWithSections("home"),
-		getPublishedServices(),
+		resolveAllPublishedServices(),
 	]);
 
 	const sections: RenderablePageSection[] =
@@ -48,24 +48,7 @@ export default async function HomePage() {
 					publishedContentJson: section.content as unknown as Record<string, unknown>,
 				}));
 
-	const services: HomeServiceCardItem[] =
-		serviceRows.length > 0
-			? serviceRows.map((service) => ({
-					id: service.id,
-					slug: service.slug,
-					title: service.title,
-					shortDescription: service.shortDescription,
-					iconName: service.iconName,
-					activityPillsJson: service.activityPillsJson,
-				}))
-			: SEED_SERVICES.map((service) => ({
-					id: `seed-${service.slug}`,
-					slug: service.slug,
-					title: service.title,
-					shortDescription: service.shortDescription,
-					iconName: service.iconName,
-					activityPillsJson: service.activityPillsJson,
-				}));
+	const services = serviceRows.map(homeServiceCard);
 
 	return <HomeSectionsRenderer sections={sections} services={services} />;
 }

@@ -2,7 +2,9 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { HomeSectionsRenderer } from "@/components/home/HomeSectionsRenderer";
 import { CalmModeProvider } from "@/components/providers/CalmModeProvider";
+import { VacancySection } from "@/components/services/VacancySection";
 import { SEED_PAGES, SEED_SERVICES } from "@/db/seed-data";
+import { INITIAL_VACANCY, WORK_WITH_US_HREF } from "@/lib/send-vacancy";
 import { pageSectionContentSchema } from "@/lib/validators/sections";
 
 const homePage = SEED_PAGES.find((page) => page.slug === "home");
@@ -28,6 +30,56 @@ describe("Phase 4 Page Sections Schema & HomeSectionsRenderer", () => {
 	afterEach(() => {
 		cleanup();
 		window.localStorage.clear();
+	});
+
+	it("keeps the vacancy destination available while exposing application details only when open", () => {
+		const { rerender } = render(<VacancySection vacancy={INITIAL_VACANCY} />);
+		expect(screen.getByRole("region", { name: "Work With Us" })).toHaveAttribute(
+			"id",
+			"work-with-us",
+		);
+		expect(screen.getByRole("link", { name: "Email your CV" })).toHaveAttribute(
+			"href",
+			"mailto:enquiries@marvellouslightfamilycic.org.uk?subject=SEND%20Support%20Worker%20Application",
+		);
+		for (const status of ["draft", "closed"] as const) {
+			rerender(<VacancySection vacancy={{ ...INITIAL_VACANCY, status }} />);
+			expect(screen.getByText("There are currently no vacancies.")).toBeVisible();
+			expect(screen.queryByText(INITIAL_VACANCY.title)).toBeNull();
+			expect(screen.queryByRole("link")).toBeNull();
+		}
+	});
+
+	it("promotes open recruitment in the Home track only when enabled in Page Studio", () => {
+		const track = seededHomeSections.find((section) => section.sectionType === "services_track");
+
+		function trackView(hiring: boolean, showHiringLink: boolean) {
+			if (!track) throw new Error("Missing Home services track");
+			const sections = [
+				{
+					...track,
+					publishedContentJson: {
+						...track.publishedContentJson,
+						hiringLabel: "Join our SEND team",
+						showHiringLink,
+					},
+				},
+			];
+			return (
+				<CalmModeProvider>
+					<HomeSectionsRenderer sections={sections} services={[{ ...seededServices[0], hiring }]} />
+				</CalmModeProvider>
+			);
+		}
+		const { rerender } = render(trackView(true, true));
+		expect(screen.getByRole("link", { name: "Join our SEND team" })).toHaveAttribute(
+			"href",
+			WORK_WITH_US_HREF,
+		);
+		rerender(trackView(true, false));
+		expect(screen.queryByRole("link", { name: "Join our SEND team" })).toBeNull();
+		rerender(trackView(false, true));
+		expect(screen.queryByRole("link", { name: "Join our SEND team" })).toBeNull();
 	});
 
 	it("validates all seeded page section payloads across every page and rejects malformed JSON", () => {

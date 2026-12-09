@@ -4,6 +4,7 @@ import { FloatingNavbar } from "@/components/layout/FloatingNavbar";
 import { ThemeVariablesInjector } from "@/components/layout/ThemeVariablesInjector";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { LenisWrapper } from "@/components/motion/LenisWrapper";
+import { hasLiveDatabaseUrl } from "@/db";
 import { SEED_NAVIGATION, SEED_SERVICES, SEED_SITE_SETTINGS } from "@/db/seed-data";
 import {
 	getNavigationConfig,
@@ -11,6 +12,7 @@ import {
 	getPublishedServices,
 	getSiteSettings,
 } from "@/lib/queries/public";
+import { SEND_SERVICE_SLUG, WORK_WITH_US_HREF } from "@/lib/send-vacancy";
 
 function findSeedNav(key: "header" | "services_megamenu" | "resources_megamenu" | "footer") {
 	return SEED_NAVIGATION.find((entry) => entry.key === key);
@@ -36,6 +38,15 @@ export default async function PublicLayout({ children }: { children: ReactNode }
 	const resourcesNav = navMap.resources_megamenu ?? findSeedNav("resources_megamenu");
 	const footerNav = navMap.footer ?? findSeedNav("footer");
 
+	const hasSendService = hasLiveDatabaseUrl()
+		? servicesRows.some((service) => service.slug === SEND_SERVICE_SLUG)
+		: true;
+	const footerColumns = (footerNav?.footerColumnsJson ?? []).map((column) => ({
+		...column,
+		links: column.links.filter(
+			(link) => link.isVisible !== false && (hasSendService || link.href !== WORK_WITH_US_HREF),
+		),
+	}));
 	const resolvedServices =
 		servicesRows.length > 0
 			? servicesRows
@@ -110,7 +121,7 @@ export default async function PublicLayout({ children }: { children: ReactNode }
 				contactPhone={settings.contactPhone}
 				contactEmail={settings.contactEmail}
 				lotteryAttributionText={settings.lotteryAttributionText}
-				columns={footerNav?.footerColumnsJson ?? []}
+				columns={footerColumns}
 				ctaLabel={headerNav?.ctaLabel}
 				ctaHref={headerNav?.ctaHref}
 			/>
