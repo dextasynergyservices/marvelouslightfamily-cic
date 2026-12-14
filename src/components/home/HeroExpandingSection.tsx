@@ -192,6 +192,7 @@ export function HeroExpandingSection({ data, hiringLink }: HeroExpandingSectionP
 						text={hero.headline}
 						accentPhrase={hero.accentPhrase}
 						accentTone="teal"
+						data-hero-ink=""
 						className="text-[35px] leading-[1.1] tracking-[-1.8px] text-ink sm:text-[46px] lg:text-[clamp(44px,4.2vw,66px)] lg:tracking-[-2px]"
 					/>
 				</div>

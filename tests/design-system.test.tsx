@@ -19,7 +19,7 @@ describe("Design System primitives", () => {
 		window.localStorage.clear();
 	});
 
-	it("highlights accentPhrase safely without dangerous HTML execution", () => {
+	it("highlights accentPhrase safely and forwards data attributes without applying them to accent span", () => {
 		const { container } = render(
 			<AccentHeadline
 				as="h1"
@@ -27,13 +27,16 @@ describe("Design System primitives", () => {
 				text="Creating spaces where every child thrives"
 				accentPhrase="EVERY CHILD"
 				accentTone="teal"
+				data-hero-ink=""
 			/>,
 		);
 
 		const heading = screen.getByRole("heading", { level: 1 });
 		expect(heading).toHaveTextContent("Creating spaces where every child thrives");
+		expect(heading).toHaveAttribute("data-hero-ink", "");
 		const highlighted = container.querySelector("span.text-brand-teal");
 		expect(highlighted).toHaveTextContent("every child");
+		expect(highlighted).not.toHaveAttribute("data-hero-ink");
 	});
 
 	it("renders PillButton as Next Link when href is passed or button when onClick is passed", () => {
@@ -94,12 +97,15 @@ describe("Design System primitives", () => {
 			</CalmModeProvider>,
 		);
 
-		expect(
-			screen.getByRole("heading", {
-				level: 1,
-				name: /Creating spaces where every child is valued, supported and able to thrive/i,
-			}),
-		).toBeInTheDocument();
+		const heading = screen.getByRole("heading", {
+			level: 1,
+			name: /Creating spaces where every child is valued, supported and able to thrive/i,
+		});
+		expect(heading).toBeInTheDocument();
+		expect(heading).toHaveAttribute("data-hero-ink", "");
+		const highlighted = heading.querySelector("span.text-brand-teal");
+		expect(highlighted).toHaveTextContent("every child");
+		expect(highlighted).not.toHaveAttribute("data-hero-ink");
 		expect(screen.getByRole("link", { name: /Get Started/i })).toHaveAttribute(
 			"href",
 			"/programmes/brilliant-minds-family-hub",
