@@ -1,3 +1,4 @@
+import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils";
 import { HEADING_SCALE, type HeadingScale } from "./tokens";
 
@@ -9,7 +10,8 @@ const ACCENT_TONE_CLASSES: Record<AccentTone, string> = {
 	gold: "text-brand-gold",
 };
 
-export interface AccentHeadlineProps {
+export interface AccentHeadlineProps
+	extends Omit<ComponentPropsWithoutRef<"h1">, "children" | "className" | "id"> {
 	id?: string;
 	text: string;
 	accentPhrase?: string | null;
@@ -31,13 +33,14 @@ export function AccentHeadline({
 	size = "h2",
 	accentTone = "teal",
 	className,
+	...rest
 }: AccentHeadlineProps) {
 	const trimmedAccent = accentPhrase?.trim();
 	const baseClassName = cn(HEADING_SCALE[size], className);
 
 	if (!trimmedAccent) {
 		return (
-			<Tag id={id} className={baseClassName}>
+			<Tag id={id} className={baseClassName} {...rest}>
 				{text}
 			</Tag>
 		);
@@ -48,7 +51,7 @@ export function AccentHeadline({
 
 	if (matchIndex === -1) {
 		return (
-			<Tag id={id} className={baseClassName}>
+			<Tag id={id} className={baseClassName} {...rest}>
 				{text}
 			</Tag>
 		);
@@ -59,7 +62,7 @@ export function AccentHeadline({
 	const after = text.slice(matchIndex + trimmedAccent.length);
 
 	return (
-		<Tag id={id} className={baseClassName}>
+		<Tag id={id} className={baseClassName} {...rest}>
 			{before}
 			<span className={ACCENT_TONE_CLASSES[accentTone]}>{matched}</span>
 			{after}
